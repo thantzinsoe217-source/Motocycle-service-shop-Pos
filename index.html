@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ဆိုင်ကယ်ဆိုင် ပစ္စည်းစာရင်း</title>
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap">
@@ -22,29 +23,45 @@
   <nav class="nav" id="nav" aria-label="Menu">
     <div class="nav-head"><b data-t="title"></b><button type="button" class="menu-btn" id="nav-close" aria-label="Close">✕</button></div>
     <button type="button" class="nav-btn" data-tab="sales"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.6L20.5 8H6.2"/></svg><span data-t="tabSales"></span></button>
-    <button type="button" class="nav-btn" data-tab="purchase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><path d="M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></svg><span data-t="tabPurchase"></span></button>
+    <button type="button" class="nav-btn" data-tab="purchase" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><path d="M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></svg><span data-t="tabPurchase"></span><svg class="nav-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="nav-sub" id="nav-qsub" hidden>
+      <button type="button" class="nav-btn" data-qnav="order"><span data-t="qOrder"></span></button>
+      <button type="button" class="nav-btn" data-qnav="sup"><span data-t="qSup"></span></button>
+    </div>
+    <button type="button" class="nav-btn" data-tab="repair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span data-t="tabRepair"></span></button>
     <button type="button" class="nav-btn" data-tab="receipts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span data-t="tabReceipts"></span><svg class="nav-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="nav-sub" id="nav-rsub" hidden>
       <button type="button" class="nav-btn" data-rnav="sales"><span data-t="tabSales"></span></button>
       <button type="button" class="nav-btn" data-rnav="purchase"><span data-t="tabPurchase"></span></button>
+      <button type="button" class="nav-btn" data-rnav="repair"><span data-t="rRepair"></span></button>
     </div>
-    <button type="button" class="nav-btn" data-tab="products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5"/><path d="M12 12v9"/></svg><span data-t="tabProducts"></span></button>
+    <button type="button" class="nav-btn" data-tab="reports" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span data-t="tabReports"></span><svg class="nav-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="nav-sub" id="nav-xsub" hidden>
+      <button type="button" class="nav-btn" data-xnav="summary"><span data-t="xSummary"></span></button>
+      <button type="button" class="nav-btn" data-xnav="item"><span data-t="xItem"></span></button>
+      <button type="button" class="nav-btn" data-xnav="cat"><span data-t="xCat"></span></button>
+      <button type="button" class="nav-btn" data-xnav="emp"><span data-t="xEmp"></span></button>
+      <button type="button" class="nav-btn" data-xnav="pay"><span data-t="xPay"></span></button>
+      <button type="button" class="nav-btn" data-xnav="rcpt"><span data-t="xRcpt"></span></button>
+      <button type="button" class="nav-btn" data-xnav="disc"><span data-t="xDisc"></span></button>
+    </div>
+    <button type="button" class="nav-btn" data-tab="products" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5"/><path d="M12 12v9"/></svg><span data-t="tabProducts"></span><svg class="nav-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="nav-sub" id="nav-psub" hidden>
+      <button type="button" class="nav-btn" data-pnav="list"><span data-t="pItems"></span></button>
+      <button type="button" class="nav-btn" data-pnav="cats"><span data-t="pCats"></span></button>
+    </div>
+    <button type="button" class="nav-btn" data-tab="customers"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.3a5 5 0 0 1 3 4.7v1"/></svg><span data-t="tabCustomers"></span></button>
+    <button type="button" class="nav-btn" data-tab="shift"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="tabShift"></span></button>
+    <button type="button" class="nav-btn" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span data-t="tabSettings"></span></button>
+    <button type="button" class="nav-btn" data-logout><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v16h4"/><path d="M16 8l4 4-4 4M20 12H9"/></svg><span data-t="shLogout"></span></button>
   </nav>
 
 
   <div id="view-products" class="view">
-  <button type="button" class="fab" id="fab-add" data-psub="add" aria-label="+" hidden>+</button>
-  <div class="phome" id="phome">
-    <button type="button" class="pbig primary" data-psub="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-t="pAddBtn"></span></button>
-    <button type="button" class="pbig" data-psub="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span data-t="pViewBtn"></span><b id="pcount"></b></button>
-  </div>
-  <div class="psubbar" id="psubbar" hidden>
-    <button type="button" class="btn" data-psub="home">← <span data-t="back"></span></button>
-    <span class="sp"></span>
-    <button type="button" class="btn link" data-psub="add" id="pb-add"><span data-t="pAddBtn"></span></button>
-    <button type="button" class="btn link" data-psub="list" id="pb-list"><span data-t="pViewBtn"></span></button>
-  </div>
+  <button type="button" class="fab" id="fab-add" aria-label="+" hidden>+</button>
+
   <div id="psec-add" class="psec" hidden>
+  <div class="qa-bar"><button type="button" class="btn link" data-psub="list">← <span data-t="back"></span></button></div>
   <form id="qa" class="card qa" autocomplete="off" aria-labelledby="qa-title">
     <h2 id="qa-title" data-t="quickAdd"></h2>
     <div class="qa-grid">
@@ -57,34 +74,66 @@
       <label class="f"><span data-t="price"></span><input id="qa-p" class="num" inputmode="decimal" data-tp="priceVar"></label>
       <label class="f" id="qa-s-wrap"><span data-t="stock"></span><input id="qa-s" class="num" inputmode="numeric"></label>
       <label class="f"><span data-t="skuLbl"></span><input id="qa-d" type="text" inputmode="numeric"></label>
-      <label class="f f-img"><span data-t="photo"></span><input id="qa-img" type="file" accept="image/*"></label>
+      <div class="f f-img rep" id="rep">
+        <span class="rep-title" data-t="repTitle"></span>
+        <div class="rep-radios"><label><input type="radio" name="rep-mode" value="col"><span data-t="repCol"></span></label><label><input type="radio" name="rep-mode" value="img" checked><span data-t="repImg"></span></label></div>
+        <div class="rep-body">
+          <div class="rep-opts" id="rep-opts">
+            <div class="rep-sw" id="rep-sw"></div>
+            <div class="rep-shp" id="rep-shp"></div>
+          </div>
+          <div class="rep-imgwrap" id="rep-imgwrap"><button type="button" class="rep-box" id="rep-box" aria-label="Image"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></button></div>
+        </div>
+        <input id="qa-img" type="file" accept="image/*" hidden>
+      </div>
       <button class="btn primary" type="submit" data-t="add"></button>
     </div>
     <div class="qa-opts">
       <span class="hint" id="qa-hint" role="status" data-t="priceHint"></span>
+      <button type="button" class="btn qa-del" id="qa-del" data-t="del" hidden></button>
     </div>
   </form>
   </div>
 
   <div id="psec-list" class="psec" hidden>
-  <div class="search"><input id="q" type="search" data-tp="searchPh" aria-label="Search"></div>
-  <div class="chips cats" id="cats" role="group"></div>
-  <div class="rowline">
-    <div class="chips" id="flags" role="group"></div>
-    <span class="sp"></span>
-    <button type="button" class="chip link" id="mgr-open" data-t="manageCats"></button>
+  <div class="ptool">
+    <div class="ptool-top" id="ptool-top">
+      <button type="button" class="btn primary" data-psub="add">+ <span data-t="pAddItem"></span></button>
+      <button type="button" class="btn" id="p-export" data-t="exportCsv"></button>
+    </div>
+    <div class="selbar" id="selbar" hidden><button type="button" class="btn link" id="sel-clear" aria-label="Clear">✕</button><b id="sel-n"></b><span class="sp"></span><button type="button" class="btn qa-del" id="sel-del"></button></div>
+    <div class="pfilters">
+      <select id="pf-cat" class="pf-d" aria-label="Category"></select>
+      <select id="pf-flag" class="pf-d" aria-label="Stock"></select>
+      <div class="search"><input id="q" type="search" data-tp="searchPh" aria-label="Search"></div>
+      <select id="pf-one" class="pf-m" aria-label="Filter"></select>
+    </div>
+  </div>
+  <div hidden aria-hidden="true"><div id="cats"></div><div id="flags"></div><button type="button" id="mgr-open"></button></div>
+
+  <section class="card listcard icols" aria-live="polite">
+    <div class="ihead" id="head"></div>
+    <div id="list"></div>
+    <div class="listhead"><span id="count"></span></div>
+  </section>
   </div>
 
-  <section class="card listcard cols" aria-live="polite">
-    <div class="listhead"><span id="count"></span></div>
-    <div class="head" id="head"></div>
-    <div id="list"></div>
+  <div id="psec-cats" class="psec" hidden>
+  <div class="ptool">
+    <div class="ptool-top" id="cat-top"><button type="button" class="btn primary" id="cat-add">+ <span data-t="pAddCat"></span></button></div>
+    <div class="selbar" id="csel-bar" hidden><button type="button" class="btn link" id="csel-clear" aria-label="Clear">✕</button><b id="csel-n"></b><span class="sp"></span><button type="button" class="btn qa-del" id="csel-del"></button></div>
+  </div>
+  <section class="card listcard ccols">
+    <div class="ihead"><span><input type="checkbox" id="csel-all" aria-label="All"></span><span data-t="category"></span><span class="r" data-t="pItemsH"></span></div>
+    <div id="catlist"></div>
   </section>
   </div>
   </div>
 
+  <div id="view-reports" class="view" hidden></div>
+
   <div id="view-sales" class="view" hidden>
-    <div class="cartbar" id="cartbar" hidden><span id="cb-sum"></span><button type="button" class="btn" id="cb-go"><span data-t="viewCart"></span><b id="cb-cnt"></b></button><button type="button" class="btn primary" id="cb-sell"><span data-t="sell"></span><b id="cb-amt"></b></button></div>
+    <div class="cartbar" id="cartbar" hidden><span id="cb-sum"></span><button type="button" class="btn" id="cb-go"><span data-t="tkOpen"></span><b id="cb-cnt"></b></button><button type="button" class="btn primary" id="cb-sell"><span data-t="tkCharge"></span><b id="cb-amt"></b></button></div>
     <div class="sales-grid">
       <div class="s-head">
         <div class="search"><input id="sq" type="search" data-tp="salesSearchPh" aria-label="Search">
@@ -96,10 +145,12 @@
         <div id="cart-lines"></div>
         <div class="totals">
           <div class="t-row big"><span data-t="total"></span><b id="c-total">฿0</b></div>
+          <div class="rp-paypills" id="s-paypills" hidden></div>
           <label class="t-row"><span data-t="received"></span><input id="rcv" class="num" inputmode="decimal"></label>
           <div class="t-row" id="chg-row" hidden><span data-t="change"></span><b id="c-change"></b></div>
         </div>
         <div class="hint warn" id="c-msg" hidden></div>
+        <div class="tk-row"><button type="button" class="btn" id="tk-park" data-t="tkPark"></button><button type="button" class="btn" id="tk-open"><span data-t="tkOpen"></span> <b id="tk-n"></b></button></div>
         <button type="button" class="btn primary big" id="sell" data-t="sell"></button>
         <div class="lastsale" id="lastsale" hidden></div>
       </aside>
@@ -120,9 +171,9 @@
       <div class="pgrid">
         <label class="fld"><span data-t="supplier"></span><input id="p-sup" list="p-suplist" autocomplete="off"><datalist id="p-suplist"></datalist></label>
         <label class="fld"><span data-t="pDate"></span><input id="p-date" type="date"></label>
-        <label class="fld"><span data-t="pTime"></span><input id="p-time" type="time"></label>
+        <label class="fld" hidden><span data-t="pTime"></span><input id="p-time" type="time"></label>
         <label class="fld"><span data-t="pRef"></span><input id="p-ref" autocomplete="off"></label>
-        <label class="fld"><span data-t="pWho"></span><input id="p-who" autocomplete="off"></label>
+        <label class="fld" hidden><span data-t="pWho"></span><input id="p-who" autocomplete="off"></label>
       </div>
       <div class="search"><input id="pq" type="search" data-tp="pSearchPh" autocomplete="off" aria-label="Search"></div>
       <div id="pres" class="pres" hidden></div>
@@ -139,17 +190,92 @@
     </section>
   </div>
 
+  <div id="view-suppliers" class="view" hidden></div>
+  <div id="view-customers" class="view" hidden></div>
+  <div id="view-settings" class="view" hidden></div>
+  <div id="view-shift" class="view" hidden></div>
+
+  <div id="view-repair" class="view" hidden>
+    <div class="cartbar" id="rp-bar" hidden><button type="button" class="btn" id="rb-jobs"><span data-t="rbJobs"></span><b id="rb-n"></b></button><button type="button" class="btn primary" id="rb-go"><span data-t="tkCharge"></span><b id="rb-amt"></b></button></div>
+    <div class="rp-grid">
+      <section class="card rp-form">
+        <h2 class="ph" data-t="rpTitle"></h2>
+        <div hidden><select id="rp-kind"><option value="service"></option><option value="overhaul"></option><option value="parts"></option></select><select id="rp-warr"><option value="0"></option><option value="6"></option><option value="12"></option></select></div>
+        <div class="rp-catbar"><div class="rp-cats" id="rp-cats"></div><button type="button" class="btn rp-outbtn" id="rp-outbtn" aria-expanded="false"><span data-t="rpOutBtn"></span></button></div>
+        <div class="rp-outbox" id="rp-outbox" hidden><input id="rp-outname" data-tp="rpOutName" autocomplete="off"><button type="button" class="btn primary" id="rp-outadd" data-t="rpAdd"></button></div>
+        <div class="rp-grid2" id="rp-grid2" hidden></div>
+        <div class="rp-searchrow">
+          <div class="search"><input id="rp-q" type="search" data-tp="rpSearchPh" autocomplete="off" aria-label="Search"></div>
+        </div>
+        <div id="rp-res" class="pres" hidden></div>
+        <div class="rp-headbox">
+        <div class="rp-fields">
+          <div class="fld"><span data-t="rpPlate"></span><div class="rp-plwrap"><input id="rp-plate" autocomplete="off"><button type="button" class="btn rp-kbtn" id="rp-kbtn" aria-haspopup="true" aria-expanded="false"><b id="rp-ksum"></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="rp-kmenu" id="rp-kmenu" hidden><div id="rp-k1"></div><div id="rp-k2" hidden></div></div></div></div>
+          <label class="fld"><span data-t="rpModel"></span><input id="rp-model" list="rp-modellist" autocomplete="off"><datalist id="rp-modellist"></datalist></label>
+          <label class="fld"><span data-t="rpCust"></span><input id="rp-cust" autocomplete="off"></label>
+          <label class="fld"><span data-t="rpPhone"></span><input id="rp-phone" inputmode="tel" autocomplete="off"></label>
+          <label class="fld"><span data-t="rpOdo"></span><input id="rp-odo" inputmode="numeric" autocomplete="off"></label>
+        </div>
+          <div class="rp-fields" style="margin-top:10px">
+            <label class="fld"><span data-t="rpDate"></span><input id="rp-date" type="date"></label>
+            <label class="fld"><span data-t="rpWho"></span><input id="rp-who" autocomplete="off"></label>
+            <label class="fld rp-wide"><span data-t="rpAddr"></span><input id="rp-addr" autocomplete="off"></label>
+            <label class="fld rp-wide"><span data-t="rpNote"></span><input id="rp-note" autocomplete="off"></label>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card rp-bill" aria-label="Bill">
+        <div class="rp-head"><h2 data-t="rpBillTitle"></h2><b id="rp-editing"></b><button type="button" class="btn" id="rp-new" data-t="rpNew"></button></div>
+        <div id="rp-lines"></div>
+        <div class="totals rp-tot">
+          <div class="t-row" id="rp-sub-row" hidden><span data-t="rpSub"></span><b id="rp-sub">฿0</b></div>
+          <label class="t-row rp-laborrow2"><span data-t="rpLaborFee"></span><input id="rp-labor" class="num" inputmode="decimal" autocomplete="off"></label>
+          <div class="t-row big"><span data-t="total"></span><b id="rp-total">฿0</b></div>
+          <div class="rp-paypills" id="rp-paypills" hidden></div>
+          <div class="rp-optbox" id="rp-optbox" hidden>
+          <label class="t-row"><span data-t="rpDisc"></span><input id="rp-disc" class="num" inputmode="decimal" autocomplete="off"></label>
+          <label class="t-row"><span data-t="rpDep"></span><input id="rp-dep" class="num" inputmode="decimal" autocomplete="off"></label>
+          <div class="t-row"><span data-t="rpRcv"></span><span class="rp-rcvbox"><button type="button" class="btn" id="rp-exact" data-t="rpExact"></button><input id="rp-rcv" class="num" inputmode="decimal" autocomplete="off" aria-label="received"></span></div>
+          <label class="t-row"><span data-t="rpPay"></span><select id="rp-pay"><option value="cash" data-t="rpPayCash"></option><option value="transfer" data-t="rpPayTrans"></option></select></label>
+          <div class="t-row" id="rp-bal-row" hidden><span id="rp-bal-lbl"></span><b id="rp-bal"></b></div>
+          </div>
+        </div>
+        <div class="hint warn" id="rp-msg" hidden></div>
+        <div class="rp-btns">
+          <button type="button" class="btn big" id="rp-save" data-t="rpSaveOpen"></button>
+          <button type="button" class="btn primary big" id="rp-done" data-t="rpDone"></button>
+        </div>
+        <p class="hint" data-t="rpStockNote"></p>
+      </aside>
+    </div>
+
+    <section class="card s-hist">
+      <div class="listhead"><b data-t="rpOpenJobs"></b><span id="rp-open-sum"></span></div>
+      <div id="rp-open"></div>
+    </section>
+    <section class="card s-hist">
+      <div class="listhead"><b data-t="rpToday"></b><span id="rp-hist-sum"></span></div>
+      <div id="rp-hist"></div>
+    </section>
+  </div>
+
   <div id="view-receipts" class="view" hidden>
-    <section class="card">
-      <h2 class="ph" data-t="tabReceipts"></h2>
-      <div class="chips rsubbar" id="rsubbar" role="group" aria-label="Receipts">
-        <button type="button" class="chip" data-rsub="sales" aria-pressed="true" data-t="rSales"></button>
-        <button type="button" class="chip" data-rsub="purchase" aria-pressed="false" data-t="rPurchase"></button>
-      </div>
+    <div class="rlist-home" id="r-home">
+      <button type="button" class="rl-row" data-rhome="sales"><span data-t="rSales"></span><svg class="rl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button type="button" class="rl-row" data-rhome="purchase"><span data-t="rPurchase"></span><svg class="rl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button type="button" class="rl-row" data-rhome="repair"><span data-t="rRepair"></span><svg class="rl-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="st-layout rc-layout">
+    <aside class="card st-side rc-side"><div class="st-sh"><i>🧾</i><div><b data-t="tabReceipts"></b></div></div><nav class="st-menu" id="rsubbar" role="group" aria-label="Receipts"><button type="button" data-rsub="sales" aria-current="page" data-t="rSales"></button><button type="button" data-rsub="purchase" data-t="rPurchase"></button><button type="button" data-rsub="repair" data-t="rRepair"></button></nav></aside>
+    <section class="card st-main" id="r-card">
+      <div class="rl-bar" id="r-bar"><button type="button" class="rl-back" id="r-back" aria-label="Back">←</button><b id="r-bar-title"></b></div>
       <div class="search"><input id="r-q" type="search" data-tp="rSearchPh" aria-label="Search"></div>
       <div class="listhead"><b id="r-title"></b><span id="r-sum"></span></div>
       <div id="r-list"></div>
     </section>
+    </div>
   </div>
 
   <div class="foot">
@@ -182,6 +308,8 @@
 </div>
 <div class="cart-scrim" id="cart-scrim" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
+<div class="tkm" id="tkm" hidden><div class="tkm-back" data-tkclose></div><div class="tkm-card" role="dialog" aria-modal="true"><div class="tkm-head"><b data-t="tkOpen"></b><button type="button" class="btn" data-tkclose aria-label="Close">✕</button></div><div id="tkm-list"></div></div></div>
+<div id="rv-print"></div>
 <input type="file" id="img-file" accept="image/*" hidden>
 <script type="module" src="/src/main.js"></script>
 </body>

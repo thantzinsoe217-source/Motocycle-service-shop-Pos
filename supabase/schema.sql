@@ -72,3 +72,17 @@ begin
     execute format('create policy "mvp anon all" on %I for all to anon using (true) with check (true)', t);
   end loop;
 end $$;
+
+-- ---------------------------------------------------------------------------
+-- Storage: product photos
+-- Bucket is "public" so <img src="..."> can load photos without a signed URL.
+-- Same MVP caveat as above: anyone with the link can upload/replace/delete —
+-- lock this down together with the table policies once Supabase Auth is added.
+-- ---------------------------------------------------------------------------
+insert into storage.buckets (id, name, public)
+values ('product-images', 'product-images', true)
+on conflict (id) do nothing;
+
+drop policy if exists "mvp anon all" on storage.objects;
+create policy "mvp anon all" on storage.objects for all to anon
+  using (bucket_id = 'product-images') with check (bucket_id = 'product-images');

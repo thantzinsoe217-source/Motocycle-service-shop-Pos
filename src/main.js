@@ -1,6 +1,12 @@
 import './style.css';
 import { makeDb } from './db.js';
 import SEED from './seed.json';
+import { initRepair } from './repair.js';
+import { initReports } from './reports.js';
+import { initSuppliers } from './suppliers.js';
+import { initCustomers } from './customers.js';
+import { initSettings } from './settings.js';
+import { initAuth } from './auth.js';
 
 (function () {
   'use strict';
@@ -31,7 +37,7 @@ import SEED from './seed.json';
       cartTitle: 'ရောင်းမယ့် စာရင်း', cartEmpty: 'ဘာမှ မရွေးရသေးပါ။ ပစ္စည်းကို နှိပ်ပြီး ထည့်ပါ', addOther: '+ တခြားကြောင်း (လုပ်ခ စသည်)',
       otherPh: 'လုပ်ခ / အခြား', otherLine: 'လုပ်ခ/အခြား', total: 'စုစုပေါင်း', received: 'ရတဲ့ငွေ ฿', change: 'ပြန်အမ်း', short: 'ငွေမလောက်',
       sell: 'ရောင်းပြီး', needPrice: 'ဈေး မထည့်ရသေးတဲ့ ကြောင်း ရှိတယ် (အဝါကွက်)', sold: 'ရောင်းပြီး', viewVoucher: 'ဘောင်ချာ ကြည့်',
-      todaySales: 'ဒီနေ့ အရောင်း', times: 'ကြိမ်', noSalesToday: 'ဒီနေ့ ရောင်းရသေးဘူး', void: 'ပယ်ဖျက်', delSel: 'ရွေးထားတာ ဖျက်', selNone: 'ဖျက်မယ့် ပစ္စည်း အမှန်ခြစ်ပါ', lineDone: 'ဖျက်ပြီး၊ stock ပြန်တိုးပြီး', qtyDone: 'အရေအတွက် ပြင်ပြီး', voidDone: 'ပယ်ဖျက်ပြီး၊ stock ပြန်တိုးပြီး',
+      todaySales: 'ဒီနေ့ အရောင်း', times: 'ကြိမ်', noSalesToday: 'ဒီနေ့ ရောင်းရသေးဘူး', void: 'ပယ်ဖျက်', delSel: 'ရွေးထားတာ ဖျက်', selNone: 'ဖျက်မယ့် ပစ္စည်း အမှန်ခြစ်ပါ', lineDone: 'ဖျက်ပြီး၊ stock ပြန်တိုးပြီး', qtyDone: 'အရေအတွက် ပြင်ပြီး', voidDone: 'ပယ်ဖျက်ပြီး၊ stock ပြန်တိုးပြီး', issuedBy: 'ထုတ်သူ',
       voucher: 'ဘောင်ချာ', copiedTxt: 'Copy ကူးပြီး', copyText: 'စာသား copy', voucherNote: 'Print ထုတ်တာကို App အစစ်မှာ ထည့်မယ်', overStock: 'လက်ကျန်ထက် များနေတယ်',
       tabPurchase: 'အဝယ်', pTitle: 'ဝယ်ဝင် စာရင်းသွင်း', supplier: 'ပေးသွင်းသူ (ဆိုင်အမည်)', pDate: 'ရက်စွဲ', pTime: 'အချိန်', pRef: 'ဆိုင်ဘောင်ချာ နံပါတ်', pWho: 'ငွေရှင်းသူ', pSearchPh: 'ပစ္စည်းအမည်/ကုဒ် ရှာပြီး Enter နှိပ်ရင် ထည့်မယ်…', pNewItem: '+ ပစ္စည်းအသစ်', pEmpty: 'ဘောင်ချာထဲက ပစ္စည်းတွေကို ရှာပြီး ထည့်ပါ', qty: 'အရေအတွက်', unitCost: 'ဝယ်ဈေး', pSave: 'ဝယ်ပြီး သိမ်းမယ်', pNeed: 'ဝယ်ဈေး မထည့်ရသေးတဲ့ ကြောင်း ရှိတယ် (အဝါကွက်)', pNote: 'သိမ်းရင် stock ထိန်းထားတဲ့ပစ္စည်းတွေ လက်ကျန်တိုးမယ်၊ ဝယ်ရင်းကို နောက်ဆုံးဈေးနဲ့ update လုပ်မယ်၊ ပစ္စည်းအသစ်ဆို စာရင်းထဲ ထည့်ပေးမယ်', pSaved: 'ဝယ်ဝင် သိမ်းပြီး', pHist: 'မကြာသေးမီ ဝယ်ဝင်', pVoucher: 'ဝယ်ဝင် ဘောင်ချာ', codeLbl: 'ကုဒ်', skuLbl: 'SKU နံပါတ်', skuDup: 'ဒီ SKU နံပါတ် သုံးပြီးသား', newItemName: 'ပစ္စည်းအသစ်', newTag: 'အသစ်', noPurch: 'ဝယ်ဝင်စာရင်း မရှိသေးဘူး', pVoidDone: 'ပယ်ဖျက်ပြီး၊ stock ပြန်လျော့ပြီး',
       pickVar: 'ဈေးပြောင်း', priceEnter: 'ဈေးရိုက်ပါ', viewCart: 'ကြည့်မယ်', lines: 'ကြောင်း', view: 'ကြည့်',
@@ -69,7 +75,7 @@ import SEED from './seed.json';
       cartTitle: 'รายการที่จะขาย', cartEmpty: 'ยังไม่ได้เลือกสินค้า กดที่สินค้าเพื่อเพิ่ม', addOther: '+ รายการอื่น (ค่าแรง ฯลฯ)',
       otherPh: 'ค่าแรง / อื่นๆ', otherLine: 'ค่าแรง/อื่นๆ', total: 'รวม', received: 'รับเงิน ฿', change: 'เงินทอน', short: 'เงินไม่พอ',
       sell: 'ขายเลย', needPrice: 'มีรายการที่ยังไม่ใส่ราคา (ช่องสีเหลือง)', sold: 'ขายแล้ว', viewVoucher: 'ดูใบเสร็จ',
-      todaySales: 'ยอดขายวันนี้', times: 'ครั้ง', noSalesToday: 'วันนี้ยังไม่มีการขาย', void: 'ยกเลิก', delSel: 'ลบที่เลือก', selNone: 'ติ๊กรายการที่จะลบ', lineDone: 'ลบแล้ว คืนสต็อกแล้ว', qtyDone: 'แก้จำนวนแล้ว', voidDone: 'ยกเลิกแล้ว คืนสต็อกแล้ว',
+      todaySales: 'ยอดขายวันนี้', times: 'ครั้ง', noSalesToday: 'วันนี้ยังไม่มีการขาย', void: 'ยกเลิก', delSel: 'ลบที่เลือก', selNone: 'ติ๊กรายการที่จะลบ', lineDone: 'ลบแล้ว คืนสต็อกแล้ว', qtyDone: 'แก้จำนวนแล้ว', voidDone: 'ยกเลิกแล้ว คืนสต็อกแล้ว', issuedBy: 'ผู้ออกบิล',
       voucher: 'ใบเสร็จ', copiedTxt: 'คัดลอกแล้ว', copyText: 'คัดลอกข้อความ', voucherNote: 'ฟังก์ชันพิมพ์จะเพิ่มในแอปจริง', overStock: 'เกินจำนวนคงเหลือ',
       tabPurchase: 'ซื้อเข้า', pTitle: 'บันทึกการซื้อเข้า', supplier: 'ผู้จำหน่าย (ชื่อร้าน)', pDate: 'วันที่', pTime: 'เวลา', pRef: 'เลขที่ใบเสร็จร้าน', pWho: 'ผู้รับเงิน', pSearchPh: 'ค้นหาชื่อ/รหัส แล้วกด Enter เพื่อเพิ่ม…', pNewItem: '+ สินค้าใหม่', pEmpty: 'ค้นหาสินค้าจากใบเสร็จแล้วเพิ่ม', qty: 'จำนวน', unitCost: 'ราคาซื้อ', pSave: 'บันทึกการซื้อ', pNeed: 'มีรายการที่ยังไม่ใส่ราคาซื้อ (ช่องสีเหลือง)', pNote: 'เมื่อบันทึก สินค้าที่ติดตามสต็อกจะเพิ่มจำนวน ต้นทุนอัปเดตเป็นราคาล่าสุด และสินค้าใหม่จะถูกเพิ่มในรายการ', pSaved: 'บันทึกการซื้อแล้ว', pHist: 'การซื้อล่าสุด', pVoucher: 'ใบซื้อเข้า', codeLbl: 'รหัส', skuLbl: 'SKU / รหัส', skuDup: 'รหัส SKU นี้ถูกใช้แล้ว', newItemName: 'สินค้าใหม่', newTag: 'ใหม่', noPurch: 'ยังไม่มีรายการซื้อ', pVoidDone: 'ยกเลิกแล้ว ปรับสต็อกกลับแล้ว',
       pickVar: 'ราคาไม่คงที่', priceEnter: 'ใส่ราคา', viewCart: 'ดู', lines: 'รายการ', view: 'ดู',
@@ -93,7 +99,7 @@ import SEED from './seed.json';
   var seed = SEED;
   var S = { products: [], cats: [], lang: 'my', q: '', cat: 'all', flag: 'all', limit: PAGE, dupArmed: '',
     sales: [], cart: [], purchases: [], pcart: [], plast: '', tab: 'products', psub: 'home', scatOpen: false, sq: '', scat: 'all', slimit: 60, last: '',
-    rsub: 'sales', rq: '' };
+    rsub: 'sales', rq: '', repairs: [], suppliers: [], customers: [], sel: {}, csel: {}, editId: '', pwant: '' };
   var $ = function (id) { return document.getElementById(id); };
   var els = { list: $('list'), cats: $('cats'), flags: $('flags'), count: $('count'), head: $('head'), toast: $('toast'), q: $('q'),
     qa: $('qa'), qn: $('qa-n'), qc: $('qa-c'), qnc: $('qa-nc'), qk: $('qa-k'), qp: $('qa-p'), qs: $('qa-s'), qimg: $('qa-img'), qd: $('qa-d'),
@@ -101,19 +107,46 @@ import SEED from './seed.json';
 
   /* ---------- product photo: pick from phone, crop to a square, shrink, store as a small data URL ---------- */
   var imgInput = $('img-file'), imgTargetId = '';
+  /* ---------- POS ပေါ်ရှိပုံစံ (Loyverse: အရောင်+ပုံသဏ္ဌာန် / ပုံ) ---------- */
+  var REP_COLS = ['#E0E0E0', '#F44336', '#E91E63', '#FF9800', '#CDDC39', '#4CAF50', '#2196F3', '#9C27B0'];
+  var REP_SHP = ['sq', 'ci', 'sc', 'hx'];
+  var rep = { mode: 'img', col: '', shp: 'sq', url: '' };
+  function repRender() {
+    document.querySelectorAll('input[name="rep-mode"]').forEach(function (r) { r.checked = r.value === rep.mode; });
+    $('rep-opts').classList.toggle('off', rep.mode !== 'col'); $('rep-imgwrap').classList.toggle('off', rep.mode !== 'img');
+    $('rep-sw').innerHTML = REP_COLS.map(function (c) { return '<button type="button" class="rep-c" data-c="' + c + '" style="background:' + c + '" aria-pressed="' + (rep.col === c) + '">' + (rep.col === c ? '✓' : '') + '</button>'; }).join('');
+    $('rep-shp').innerHTML = REP_SHP.map(function (s) { return '<button type="button" class="rep-s" data-s="' + s + '" aria-pressed="' + (rep.shp === s) + '"><i class="shp-' + s + '"></i></button>'; }).join('');
+    var box = $('rep-box'), old = box.querySelector('img'); if (old) old.remove();
+    box.classList.toggle('has', !!rep.url);
+    if (rep.url) { var im = document.createElement('img'); im.src = rep.url; im.alt = ''; box.appendChild(im); }
+  }
+  function repReset() { rep = { mode: 'img', col: '', shp: 'sq', url: '' }; repRender(); }
+  function repLoad(p) { rep = { mode: p.col ? 'col' : 'img', col: p.col || '', shp: p.shp || 'sq', url: p.img || '' }; repRender(); }
+  document.querySelectorAll('input[name="rep-mode"]').forEach(function (r) { r.addEventListener('change', function () { rep.mode = r.value; if (rep.mode === 'col' && !rep.col) rep.col = REP_COLS[0]; repRender(); }); });
+  $('rep-sw').addEventListener('click', function (e) { var b = e.target.closest('[data-c]'); if (b) { rep.col = b.dataset.c; rep.mode = 'col'; repRender(); } });
+  $('rep-shp').addEventListener('click', function (e) { var b = e.target.closest('[data-s]'); if (b) { rep.shp = b.dataset.s; rep.mode = 'col'; if (!rep.col) rep.col = REP_COLS[0]; repRender(); } });
+  $('rep-box').addEventListener('click', function () { rep.mode = 'img'; repRender(); $('qa-img').click(); });
+  $('qa-img').addEventListener('change', function () {
+    var f = this.files && this.files[0]; rep.mode = 'img';
+    rep.url = f ? URL.createObjectURL(f) : ''; repRender();
+  });
+  /* SIDE/quality chosen to keep each photo roughly 30-60KB, so Supabase's free 1GB storage
+     comfortably holds photos for several thousand products. cb gets (dataUrl, blob). */
   function readImage(file, cb) {
     if (!file) { cb(''); return; }
     var reader = new FileReader();
     reader.onload = function () {
       var img = new Image();
       img.onload = function () {
-        var SIDE = 240;
+        var SIDE = 420;
         var w = img.width, h = img.height, crop = Math.min(w, h);
         var sx = (w - crop) / 2, sy = (h - crop) / 2;
         var cv = document.createElement('canvas'); cv.width = SIDE; cv.height = SIDE;
         var ctx = cv.getContext('2d');
         ctx.drawImage(img, sx, sy, crop, crop, 0, 0, SIDE, SIDE);
-        try { cb(cv.toDataURL('image/jpeg', 0.72)); } catch (e) { cb(''); }
+        var dataUrl; try { dataUrl = cv.toDataURL('image/jpeg', 0.72); } catch (e) { dataUrl = ''; }
+        if (!dataUrl || !cv.toBlob) { cb(dataUrl); return; }
+        cv.toBlob(function (blob) { cb(dataUrl, blob); }, 'image/jpeg', 0.72);
       };
       img.onerror = function () { cb(''); };
       img.src = reader.result;
@@ -121,16 +154,28 @@ import SEED from './seed.json';
     reader.onerror = function () { cb(''); };
     reader.readAsDataURL(file);
   }
+  /* uploads the photo to Supabase Storage (bucket "product-images") and swaps the local
+     preview (dataURL) for the real public URL once it lands, so the products table never
+     carries the image bytes itself — only a short link. In demo mode (no DB) the dataURL stays. */
+  function uploadProductPhoto(p, blob) {
+    if (!DB || !blob) return;
+    DB.uploadImage('p-' + p.id + '.jpg', blob).then(function (url) {
+      p.img = url; save();
+      if (S.tab === 'products' && S.psub === 'list') renderList();
+      if (S.tab === 'sales') renderPicker();
+    }).catch(function () { toast(S.lang === 'th' ? 'อัปโหลดรูปไม่สำเร็จ' : 'ပုံ Supabase ပေါ် upload မတင်နိုင်ပါ'); });
+  }
   if (imgInput) imgInput.addEventListener('change', function () {
     var file = imgInput.files && imgInput.files[0]; imgInput.value = '';
     var id = imgTargetId; imgTargetId = '';
     if (!file || !id) return;
     var p = byId(id); if (!p) return;
-    readImage(file, function (data) {
+    readImage(file, function (data, blob) {
       if (!data) return;
       p.img = data; save();
       if (S.tab === 'products' && S.psub === 'list') renderList();
       if (S.tab === 'sales') renderPicker();
+      uploadProductPhoto(p, blob);
     });
   });
 
@@ -151,12 +196,14 @@ import SEED from './seed.json';
     if (!isFinite(v) || (v < 0 && !allowNeg)) return { err: true };
     return { v: v };
   }
+  function curStaff() { return (typeof AU !== 'undefined' && AU && AU.user && AU.user()) || null; }
+  function audit(action, kind, doc, detail) { if (typeof AU !== 'undefined' && AU && AU.audit) AU.audit(action, kind, doc, detail); }
   function byId(id) { for (var i = 0; i < S.products.length; i++) if (S.products[i].id === id) return S.products[i]; return null; }
 
   /* ---------- storage: Supabase when .env is set, otherwise browser-only demo ---------- */
   var DB = makeDb();
   var LANG_KEY = 'sk-lang';
-  var TABLES = [['categories', 'name'], ['products', 'id'], ['sales', 'id'], ['purchases', 'id']];
+  var TABLES = [['categories', 'name'], ['products', 'id'], ['sales', 'id'], ['purchases', 'id'], ['repairs', 'id'], ['suppliers', 'id'], ['customers', 'id']];
   var saveTimer = null, retryTimer = null, snap = null, syncing = false, dirty = false, pending = false, ready = false;
 
   function setSync(state) {
@@ -166,21 +213,51 @@ import SEED from './seed.json';
   }
 
   function rowsOf() {
-    var o = { categories: {}, products: {}, sales: {}, purchases: {} };
+    var o = { categories: {}, products: {}, sales: {}, purchases: {}, repairs: {}, suppliers: {}, customers: {} };
     S.cats.forEach(function (c, i) { o.categories[c] = { name: c, sort: i }; });
     S.products.forEach(function (p) {
       o.products[p.id] = { id: p.id, name: p.n, category: p.c, price: p.p == null ? null : p.p, cost: p.k == null ? null : p.k,
         stock: p.s == null ? null : p.s, tracked: !!p.t, service: !!p.v, code: p.d || '', ts: p.ts || null, image_url: p.img || '' };
     });
     S.sales.forEach(function (s) {
-      o.sales[s.id] = { id: s.id, voucher_no: s.no, ts: s.ts, total: s.total, rcv: s.rcv == null ? null : s.rcv, voided: !!s.void, lines: s.lines, refunds: s.refunds || [] };
+      o.sales[s.id] = { id: s.id, voucher_no: s.no, ts: s.ts, total: s.total, rcv: s.rcv == null ? null : s.rcv, voided: !!s.void, lines: s.lines, refunds: s.refunds || [], pay: s.pay || 'cash', staff_name: s.by || '', staff_id: s.uid || '' };
     });
     S.purchases.forEach(function (b) {
-      o.purchases[b.id] = { id: b.id, voucher_no: b.no, ts: b.ts, supplier: b.sup || '', ref: b.ref || '', who: b.who || '', total: b.total, voided: !!b.void, lines: b.lines };
+      o.purchases[b.id] = { id: b.id, voucher_no: b.no, ts: b.ts, supplier: b.sup || '', ref: b.ref || '', who: b.who || '', total: b.total, voided: !!b.void, lines: b.lines, staff_name: b.by || '', staff_id: b.uid || '' };
+    });
+    S.suppliers.forEach(function (s) { o.suppliers[s.id] = { id: s.id, name: s.name, phone: s.phone || '', email: s.email || '', address: s.address || '', city: s.city || '', note: s.note || '' }; });
+    S.customers.forEach(function (s) { o.customers[s.id] = { id: s.id, name: s.name, phone: s.phone || '', email: s.email || '', address: s.address || '', city: s.city || '', note: s.note || '' }; });
+    S.repairs.forEach(function (r) {
+      o.repairs[r.id] = { id: r.id, voucher_no: r.no, ts: r.ts, status: r.status || 'open', voided: !!r.void, total: r.total, plate: r.plate || '', data: r };
     });
     return o;
   }
-  function strMap(rows) { var m = {}; Object.keys(rows).forEach(function (k) { m[k] = JSON.stringify(rows[k]); }); return m; }
+  function h53(str) {                                   // short fingerprint (the offline cache keeps these instead of full copies)
+    var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (var i = 0; i < str.length; i++) { var ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36) + str.length;
+  }
+  function strMap(rows) { var m = {}; Object.keys(rows).forEach(function (k) { m[k] = h53(JSON.stringify(rows[k])); }); return m; }
+  /* ---------- offline: local copy of everything + the "not yet uploaded" marker (snapshot) ---------- */
+  var CACHE_KEY = LS_KEY + '_cache', cacheUid = null, cacheTimer = null, unsynced = false, failToasted = false;
+  function writeCache() {
+    if (!DB || !ready || !snap) return;
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ v: 1, uid: cacheUid, state: { products: S.products, cats: S.cats, sales: S.sales, purchases: S.purchases, repairs: S.repairs, suppliers: S.suppliers, customers: S.customers }, snap: snap })); } catch (e) { console.warn('cache', e); }
+  }
+  function readCache() { try { var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); return c && c.v === 1 && c.state && c.snap ? c : null; } catch (e) { return null; } }
+  function applyCache(c) {
+    ['products', 'cats', 'sales', 'purchases', 'repairs', 'suppliers', 'customers'].forEach(function (k) { S[k] = c.state[k] || []; });
+    ensureRefundsField(); ensureImgField(); snap = c.snap;
+  }
+  function hasDiff() {
+    var cur = rowsOf();
+    return TABLES.some(function (tb) {
+      var cs = strMap(cur[tb[0]]), sn = snap[tb[0]] || {}, ks = Object.keys(cs);
+      return ks.length !== Object.keys(sn).length || ks.some(function (k) { return sn[k] !== cs[k]; });
+    });
+  }
   function num(v) { return v == null ? null : Number(v); }
 
   async function fetchAll() {
@@ -189,9 +266,12 @@ import SEED from './seed.json';
       DB.fetchTable('categories', 'sort', true),
       DB.fetchTable('products', 'id', true),
       DB.fetchTable('sales', 'ts', false, { gte: ['ts', since] }),
-      DB.fetchTable('purchases', 'ts', false, { limit: 200 })
+      DB.fetchTable('purchases', 'ts', false, { limit: 200 }),
+      DB.fetchTable('repairs', 'ts', false, { limit: 300 }).catch(function (e) { console.warn('repairs table', e); return []; }),
+      DB.fetchTable('suppliers', 'name', true).catch(function (e) { console.warn('suppliers table', e); return []; }),
+      DB.fetchTable('customers', 'name', true).catch(function (e) { console.warn('customers table', e); return []; })
     ]);
-    return { categories: r[0], products: r[1], sales: r[2], purchases: r[3] };
+    return { categories: r[0], products: r[1], sales: r[2], purchases: r[3], repairs: r[4], suppliers: r[5], customers: r[6] };
   }
   function applyRows(d) {
     S.cats = d.categories.map(function (r) { return r.name; });
@@ -200,8 +280,15 @@ import SEED from './seed.json';
       if (r.ts != null) p.ts = Number(r.ts);
       return p;
     });
-    S.sales = d.sales.map(function (r) { return { id: r.id, no: r.voucher_no, ts: Number(r.ts), total: Number(r.total), rcv: num(r.rcv), void: !!r.voided, lines: r.lines || [], refunds: r.refunds || [] }; });
-    S.purchases = d.purchases.map(function (r) { return { id: r.id, no: r.voucher_no, ts: Number(r.ts), sup: r.supplier || '', ref: r.ref || '', who: r.who || '', total: Number(r.total), void: !!r.voided, lines: r.lines || [] }; });
+    S.sales = d.sales.map(function (r) { return { id: r.id, no: r.voucher_no, ts: Number(r.ts), total: Number(r.total), rcv: num(r.rcv), void: !!r.voided, lines: r.lines || [], refunds: r.refunds || [], pay: r.pay || 'cash', by: r.staff_name || '', uid: r.staff_id || '' }; });
+    S.purchases = d.purchases.map(function (r) { return { id: r.id, no: r.voucher_no, ts: Number(r.ts), sup: r.supplier || '', ref: r.ref || '', who: r.who || '', total: Number(r.total), void: !!r.voided, lines: r.lines || [], by: r.staff_name || '', uid: r.staff_id || '' }; });
+    S.suppliers = (d.suppliers || []).map(function (r) { return { id: r.id, name: r.name, phone: r.phone || '', email: r.email || '', address: r.address || '', city: r.city || '', note: r.note || '' }; });
+    S.customers = (d.customers || []).map(function (r) { return { id: r.id, name: r.name, phone: r.phone || '', email: r.email || '', address: r.address || '', city: r.city || '', note: r.note || '' }; });
+    S.repairs = (d.repairs || []).map(function (r) {
+      var o = Object.assign({}, r.data || {});
+      o.id = r.id; o.no = r.voucher_no; o.ts = Number(r.ts); o.status = r.status; o.void = !!r.voided; o.total = Number(r.total);
+      return o;
+    });
     var rows = rowsOf(); snap = {};
     TABLES.forEach(function (tb) { snap[tb[0]] = strMap(rows[tb[0]]); });
   }
@@ -220,9 +307,9 @@ import SEED from './seed.json';
         for (var b = 0; b < del.length; b += 100) await DB.remove(tb, key, del.slice(b, b + 100));
         snap[tb] = cs;
       }
-      setSync('ok');
+      unsynced = false; failToasted = false; writeCache(); setSync('ok');
     } catch (e) {
-      console.error(e); setSync('err'); toast(t('syncFail'));
+      console.error(e); unsynced = true; setSync('err'); if (navigator.onLine !== false && !failToasted) { failToasted = true; toast(t('syncFail')); }   // say it once, then retry quietly (offline is expected)
       clearTimeout(retryTimer); retryTimer = setTimeout(syncNow, 6000);
     }
     syncing = false;
@@ -230,20 +317,29 @@ import SEED from './seed.json';
   }
 
   async function loadRemote() {
+    var cached = readCache(), sess = null;
+    try { sess = await DB.auth.getSession(); } catch (e) { /* offline */ }
+    cacheUid = sess && sess.user ? sess.user.id : null;
+    if (cached && cacheUid && cached.uid && cached.uid !== cacheUid) cached = null;      // another shop's copy: never use it
+    if (cached) {
+      applyCache(cached); ready = true; cacheUid = cacheUid || cached.uid || null;
+      if (hasDiff()) { unsynced = true; await syncNow(); }                               // upload work done offline first
+      if (unsynced) return;                                                              // still offline: carry on with the local copy
+    }
     var d = await fetchAll();
     if (!d.products.length && !d.categories.length) {      // first run: import the Loyverse list
-      loadSeed(); snap = { categories: {}, products: {}, sales: {}, purchases: {} };
+      loadSeed(); snap = { categories: {}, products: {}, sales: {}, purchases: {}, repairs: {}, suppliers: {}, customers: {} };
       ready = true; ensureUncat(); pending = true; syncNow(); toast(t('seeded'));
-    } else { applyRows(d); ready = true; }
+    } else { applyRows(d); ready = true; unsynced = false; writeCache(); }
   }
   async function refreshRemote(force) {
     if (!DB) return;
     var ae = document.activeElement;
-    if (ready && !force && (syncing || dirty || pending || (ae && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)) || !sEl.vch.hidden || !els.mgr.hidden)) return;
+    if (ready && !force && (syncing || dirty || pending || unsynced || (ae && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)) || !sEl.vch.hidden || !els.mgr.hidden)) return;
     try {
       var d = await fetchAll();
       var wasReady = ready;
-      applyRows(d); ready = true; ensureUncat();
+      applyRows(d); ready = true; ensureUncat(); writeCache();
       setSync('ok'); render();
       if (!wasReady) populateQaCats();
     } catch (e) { console.error(e); if (!ready) setSync('err'); }
@@ -251,10 +347,10 @@ import SEED from './seed.json';
 
   function save() {
     try { localStorage.setItem(LANG_KEY, S.lang); } catch (e) {}
-    if (DB) { pending = true; clearTimeout(saveTimer); saveTimer = setTimeout(syncNow, 400); return; }
+    if (DB) { pending = true; clearTimeout(saveTimer); saveTimer = setTimeout(syncNow, 400); clearTimeout(cacheTimer); cacheTimer = setTimeout(writeCache, 150); return; }
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
-      try { localStorage.setItem(LS_KEY, JSON.stringify({ products: S.products, cats: S.cats, lang: S.lang, sales: S.sales, purchases: S.purchases })); } catch (e) {}
+      try { localStorage.setItem(LS_KEY, JSON.stringify({ products: S.products, cats: S.cats, lang: S.lang, sales: S.sales, purchases: S.purchases, repairs: S.repairs, suppliers: S.suppliers, customers: S.customers })); } catch (e) {}
     }, 200);
   }
   function ensureImgField() { S.products.forEach(function (p) { if (p.img == null) p.img = ''; }); }
@@ -262,7 +358,7 @@ import SEED from './seed.json';
   function loadSeed() {
     S.products = seed.products.map(function (p) { return Object.assign({}, p); });
     S.cats = seed.cats.slice();
-    S.sales = []; S.cart = []; S.last = ''; S.purchases = []; S.pcart = []; S.plast = '';
+    S.sales = []; S.cart = []; S.last = ''; S.purchases = []; S.pcart = []; S.plast = ''; S.repairs = []; S.suppliers = []; S.customers = [];
     ensureImgField(); ensureRefundsField();
   }
   function load() {
@@ -271,7 +367,7 @@ import SEED from './seed.json';
       if (raw) {
         var d = JSON.parse(raw);
         if (d && Array.isArray(d.products) && Array.isArray(d.cats)) {
-          S.products = d.products; S.cats = d.cats; S.sales = Array.isArray(d.sales) ? d.sales : []; S.purchases = Array.isArray(d.purchases) ? d.purchases : [];
+          S.products = d.products; S.cats = d.cats; S.sales = Array.isArray(d.sales) ? d.sales : []; S.purchases = Array.isArray(d.purchases) ? d.purchases : []; S.repairs = Array.isArray(d.repairs) ? d.repairs : []; S.suppliers = Array.isArray(d.suppliers) ? d.suppliers : []; S.customers = Array.isArray(d.customers) ? d.customers : [];
           if (d.lang === 'my' || d.lang === 'th') S.lang = d.lang;
           ensureImgField(); ensureRefundsField();
           return;
@@ -297,10 +393,11 @@ import SEED from './seed.json';
     Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) { el.textContent = t(el.dataset.t); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-tp]'), function (el) { el.placeholder = t(el.dataset.tp); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === S.lang)); });
-    els.head.innerHTML = '<span>' + esc(t('name')) + ' / ' + esc(t('category')) + '</span><span>' + esc(t('cost')) + '</span><span>' + esc(t('price')) +
-      '</span><span>' + esc(t('margin')) + '</span><span>' + esc(t('stock')) + '</span><span></span>';
+    els.head.innerHTML = '<span><input type="checkbox" id="sel-all" aria-label="All"></span><span>' + esc(t('name')) + '</span><span>' + esc(t('category')) +
+      '</span><span class="r">' + esc(t('price')) + '</span><span class="r">' + esc(t('cost')) + '</span><span class="r">' + esc(t('margin')) + '</span><span class="r">' + esc(t('stock')) + '</span>';
     document.title = t('title');
     populateQaCats();
+    syncFormMode();
     render();
   }
 
@@ -339,138 +436,233 @@ import SEED from './seed.json';
       counts[p.c] = (counts[p.c] || 0) + 1;
       if (needsCost(p)) nCost++; if (isLow(p)) nLow++; if (!p.t && !p.v) nUn++;
     });
-    var h = '<button type="button" class="chip" data-cat="all" aria-pressed="' + (S.cat === 'all') + '">' + esc(t('all')) + ' <b>' + S.products.length + '</b></button>';
-    S.cats.forEach(function (c) {
-      h += '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (S.cat === c) + '">' + esc(catLabel(c)) + ' <b>' + (counts[c] || 0) + '</b></button>';
-    });
-    els.cats.innerHTML = h;
-    function fl(key, label, n) {
-      return '<button type="button" class="chip flag" data-flag="' + key + '" aria-pressed="' + (S.flag === key) + '">' + esc(label) + ' <b>' + n + '</b></button>';
-    }
-    els.flags.innerHTML = fl('nocost', t('noCost'), nCost) + fl('lowstock', t('lowStock'), nLow) + fl('untracked', t('untracked'), nUn);
+    if (S.cat !== 'all' && S.cats.indexOf(S.cat) < 0) S.cat = 'all';
+    var oc = '<option value="all">' + esc(t('all')) + ' (' + S.products.length + ')</option>';
+    S.cats.forEach(function (c) { oc += '<option value="' + esc(c) + '">' + esc(catLabel(c)) + ' (' + (counts[c] || 0) + ')</option>'; });
+    var fl = [['nocost', t('noCost'), nCost], ['lowstock', t('lowStock'), nLow], ['untracked', t('untracked'), nUn]];
+    var of = '<option value="all">' + esc(t('pStockAll')) + '</option>';
+    fl.forEach(function (f) { of += '<option value="' + f[0] + '">' + esc(f[1]) + ' (' + f[2] + ')</option>'; });
+    var o1 = '<option value="all">' + esc(t('all')) + '</option><optgroup label="' + esc(t('category')) + '">';
+    S.cats.forEach(function (c) { o1 += '<option value="c:' + esc(c) + '">' + esc(catLabel(c)) + ' (' + (counts[c] || 0) + ')</option>'; });
+    o1 += '</optgroup><optgroup label="' + esc(t('pStockAll')) + '">';
+    fl.forEach(function (f) { o1 += '<option value="f:' + f[0] + '">' + esc(f[1]) + ' (' + f[2] + ')</option>'; });
+    o1 += '</optgroup>';
+    $('pf-cat').innerHTML = oc; $('pf-cat').value = S.cat;
+    $('pf-flag').innerHTML = of; $('pf-flag').value = S.flag;
+    $('pf-one').innerHTML = o1; $('pf-one').value = S.flag !== 'all' ? 'f:' + S.flag : (S.cat !== 'all' ? 'c:' + S.cat : 'all');
   }
 
-  function rowHtml(p, catOpts) {
+  function rowHtml(p) {
     var m = marginOf(p);
     var mcls = m == null ? '' : (m <= 0 ? 'bad' : (m < 0.15 ? 'low' : 'good'));
-    var stockCell;
-    if (p.v) stockCell = '<span class="dash">—</span>';
-    else if (p.t) {
-      var scls = (p.s != null && p.s < 0) ? ' neg' : ((p.s === 0) ? ' zero' : '');
-      stockCell = '<input class="cell num stock' + scls + '" data-f="s" inputmode="numeric" value="' + esc(fmt(p.s)) + '" aria-label="' + esc(t('stock')) + '">';
-    } else stockCell = '<button type="button" class="pill" data-act="track" title="' + esc(t('trackTip')) + '">' + esc(t('untrackedPill')) + '</button>';
-    return '<div class="row" data-id="' + esc(p.id) + '">' +
-      '<div class="c-name"><div class="name-row">' +
-      '<button type="button" class="thumb' + (p.img ? '' : ' ph') + '" data-act="img" title="' + esc(t('photo')) + '" aria-label="' + esc(t('photo')) + '">' +
-      (p.img ? '<img src="' + esc(p.img) + '" alt="">' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.2"/></svg>') +
-      '</button>' +
-      '<input class="cell name" data-f="n" value="' + esc(p.n) + '" aria-label="' + esc(t('name')) + '"></div>' +
-      '<select class="cell catsel' + (p.c === UNCAT ? ' uncat' : '') + '" data-f="c" aria-label="' + esc(t('category')) + '">' + catOpts.replace('value="' + esc(p.c) + '"', 'value="' + esc(p.c) + '" selected') + '</select></div>' +
-      '<label class="c-cost"><span class="lbl">' + esc(t('cost')) + '</span><input class="cell num cost' + (needsCost(p) ? ' need' : '') + '" data-f="k" inputmode="decimal" value="' + esc(fmt(p.k)) + '" placeholder="—"></label>' +
-      '<label class="c-price"><span class="lbl">' + esc(t('price')) + '</span><input class="cell num price" data-f="p" inputmode="decimal" value="' + esc(fmt(p.p)) + '" placeholder="' + esc(t('varPh')) + '"></label>' +
-      '<div class="c-margin"><span class="lbl">' + esc(t('margin')) + '</span><span class="margin ' + mcls + '">' + (m == null ? '—' : Math.round(m * 100) + '%') + '</span></div>' +
-      '<div class="c-stock"><span class="lbl">' + esc(t('stock')) + '</span>' + stockCell + '</div>' +
-      '<div class="c-del"><button type="button" class="del" data-act="del" aria-label="' + esc(t('del')) + '">×</button></div>' +
+    var low = (p.t && !p.v && p.s != null && p.s <= 0);
+    var stockTxt = p.v ? '—' : (p.t ? fmt(p.s) : t('untrackedPill'));
+    var sub = (!p.v && p.t) ? esc(t('stock')) + ' ' + esc(fmt(p.s)) : '';
+    return '<div class="irow' + (S.sel[p.id] ? ' sel' : '') + '" data-id="' + esc(p.id) + '">' +
+      '<label class="ick"><input type="checkbox" class="isel"' + (S.sel[p.id] ? ' checked' : '') + ' aria-label="' + esc(p.n) + '"></label>' +
+      '<div class="i-name"><span class="i-th">' + (p.img ? '<img src="' + esc(p.img) + '" alt="">' : esc((p.n || '?').trim().charAt(0).toUpperCase())) + '</span>' +
+      '<span class="i-nm"><b>' + esc(p.n) + '</b><span class="i-sub' + (low ? ' lowtxt' : '') + '">' + sub + '</span></span></div>' +
+      '<div class="ic-cat">' + esc(catLabel(p.c)) + '</div>' +
+      '<div class="r i-price">' + (p.p == null ? '—' : esc(money(p.p))) + '</div>' +
+      '<div class="r ic-cost' + (needsCost(p) ? ' need' : '') + '">' + (p.k == null ? '—' : esc(money(p.k))) + '</div>' +
+      '<div class="r ic-margin"><span class="margin ' + mcls + '">' + (m == null ? '—' : Math.round(m * 100) + '%') + '</span></div>' +
+      '<div class="r ic-stock' + (low ? ' lowtxt' : '') + '">' + esc(stockTxt) + '</div>' +
       '</div>';
+  }
+
+  function updateSel() {
+    var ids = Object.keys(S.sel).filter(function (id) { return !!byId(id); });
+    S.sel = {}; ids.forEach(function (id) { S.sel[id] = true; });
+    var n = ids.length;
+    $('ptool-top').hidden = n > 0; $('selbar').hidden = !n;
+    $('sel-n').textContent = n + ' ' + t('pSel');
+    var all = $('sel-all');
+    if (all) { var rows = els.list.querySelectorAll('.irow'); all.checked = n > 0 && rows.length > 0 && Array.prototype.every.call(rows, function (r) { return !!S.sel[r.dataset.id]; }); }
+    var d = $('sel-del'); d.dataset.armed = ''; d.textContent = t('del');
   }
 
   function renderList() {
     var rows = visible();
-    var catOpts = S.cats.map(function (c) { return '<option value="' + esc(c) + '">' + esc(catLabel(c)) + '</option>'; }).join('');
     var shown = rows.slice(0, S.limit);
-    var h = shown.map(function (p) { return rowHtml(p, catOpts); }).join('');
+    var h = shown.map(function (p) { return rowHtml(p); }).join('');
     if (!rows.length) h = '<div class="empty">' + esc(t('none')) + '</div>';
     if (rows.length > shown.length) h += '<button type="button" class="btn more" data-act="more">' + esc(t('more')) + '</button>';
     els.list.innerHTML = h;
     els.count.textContent = t('showing') + ' ' + shown.length + ' ' + t('of') + ' ' + S.products.length + ' ' + t('unit');
+    updateSel();
   }
   function nextSku() { var m = 9999; S.products.forEach(function (p) { if (/^\d{1,7}$/.test(p.d || '')) m = Math.max(m, parseInt(p.d, 10)); }); return String(m + 1); }
   function fillSku() { if (els.qd && els.qd.dataset.touched !== '1') els.qd.value = nextSku(); }
   function isNarrowP() { return !!(window.matchMedia && window.matchMedia('(max-width: 960px)').matches); }
   function setPSub(sub) {
-    var narrow = isNarrowP();
-    if (sub === 'home' && narrow) sub = 'list';
+    if (sub !== 'add' && sub !== 'cats') sub = 'list';
     S.psub = sub;
+    if (sub !== 'add' && S.editId) { S.editId = ''; syncFormMode(); }
     if (sub === 'add') fillSku();
-    $('fab-add').hidden = !(narrow && sub === 'list');
-    $('phome').hidden = sub !== 'home'; $('psubbar').hidden = narrow ? sub !== 'add' : sub === 'home';
-    $('psec-add').hidden = sub !== 'add'; $('psec-list').hidden = sub !== 'list';
-    $('pb-add').hidden = sub === 'add'; $('pb-list').hidden = sub === 'list';
+    $('fab-add').hidden = sub === 'add';
+    $('psec-add').hidden = sub !== 'add'; $('psec-list').hidden = sub !== 'list'; $('psec-cats').hidden = sub !== 'cats';
+    Array.prototype.forEach.call(document.querySelectorAll('#nav [data-pnav]'), function (b) {
+      if ((b.dataset.pnav === 'cats') === (sub === 'cats')) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
     if (sub === 'list') { renderChips(); renderList(); }
+    if (sub === 'cats') renderCatsView();
     if (sub === 'add' && window.matchMedia && window.matchMedia('(pointer: fine)').matches) els.qn.focus();
     window.scrollTo(0, 0);
   }
+  function clearForm() {
+    S.editId = ''; S.dupArmed = ''; setHint('');
+    els.qn.value = ''; els.qk.value = ''; els.qp.value = ''; els.qs.value = ''; els.qnc.value = ''; if (els.qimg) els.qimg.value = '';
+    els.qd.dataset.touched = ''; populateQaCats(); syncFormMode(); repReset();
+  }
+  function syncFormMode() {
+    var ep = S.editId ? byId(S.editId) : null;
+    $('qa-title').textContent = t(ep ? 'pEdit' : 'quickAdd');
+    els.qa.querySelector('button[type="submit"]').textContent = t(ep ? 'pSave' : 'add');
+    var d = $('qa-del'); d.hidden = !ep; d.textContent = t('del'); d.dataset.armed = '';
+    $('qa-s-wrap').style.display = (ep && ep.v) ? 'none' : '';
+  }
+  function openEdit(id) {
+    var p = byId(id); if (!p) return;
+    S.editId = id; S.dupArmed = ''; setHint('');
+    populateQaCats(p.c);
+    els.qn.value = p.n; els.qk.value = p.k == null ? '' : fmt(p.k); els.qp.value = p.p == null ? '' : fmt(p.p);
+    els.qs.value = (p.t && !p.v && p.s != null) ? fmt(p.s) : ''; els.qd.value = p.d || ''; els.qd.dataset.touched = '1';
+    els.qnc.value = ''; if (els.qimg) els.qimg.value = '';
+    syncFormMode(); setPSub('add'); repLoad(p);
+  }
   Array.prototype.forEach.call(document.querySelectorAll('[data-psub]'), function (b) {
-    b.addEventListener('click', function () { setPSub(b.dataset.psub); });
+    b.addEventListener('click', function () {
+      if (b.dataset.psub === 'add') clearForm();
+      setPSub(b.dataset.psub);
+    });
   });
+  $('fab-add').addEventListener('click', function () { if (S.psub === 'cats') openMgr(); else { clearForm(); setPSub('add'); } });
+  $('p-export').addEventListener('click', function () { $('export').click(); });
   function render() {
     if (S.tab === 'sales') renderSales();
     else if (S.tab === 'purchase') renderPurchase();
+    else if (S.tab === 'repair') R.render();
+    else if (S.tab === 'reports') X.render();
+    else if (S.tab === 'suppliers') SP.render();
+    else if (S.tab === 'customers') CU.render();
+    else if (S.tab === 'settings') ST.render();
+    else if (S.tab === 'shift') AU.renderShift();
     else if (S.tab === 'receipts') renderReceipts();
-    else { $('pcount').textContent = S.products.length; if (S.psub === 'list') { renderChips(); renderList(); } }
+    else if (S.psub === 'cats') renderCatsView();
+    else if (S.psub === 'list') { renderChips(); renderList(); }
   }
 
-  /* ---------- in-place editing ---------- */
-  function refreshRow(row, p) {
-    var m = marginOf(p), mEl = row.querySelector('.margin');
-    mEl.className = 'margin ' + (m == null ? '' : (m <= 0 ? 'bad' : (m < 0.15 ? 'low' : 'good')));
-    mEl.textContent = m == null ? '—' : Math.round(m * 100) + '%';
-    var c = row.querySelector('.cost'); if (c) c.classList.toggle('need', needsCost(p));
-    var s = row.querySelector('.stock');
-    if (s) { s.classList.toggle('neg', p.s != null && p.s < 0); s.classList.toggle('zero', p.s === 0); }
-    var cs = row.querySelector('.catsel'); if (cs) cs.classList.toggle('uncat', p.c === UNCAT);
-  }
-  function commit(el) {
-    var row = el.closest('.row'); if (!row) return;
-    var p = byId(row.dataset.id); if (!p) return;
-    var f = el.dataset.f;
-    if (f === 'n') {
-      var v = el.value.trim();
-      if (!v) { el.value = p.n; return; }
-      p.n = v;
-    } else if (f === 'c') {
-      p.c = el.value;
-    } else {
-      var r = parseNum(el.value, f === 's');
-      if (r.err) { toast(t('badNum')); el.value = fmt(p[f]); return; }
-      if (f === 's' && r.v == null) r.v = 0;
-      p[f] = r.v;
-      el.value = fmt(p[f]);
-    }
-    refreshRow(row, p);
-    renderChips();
-    save();
-  }
-  els.list.addEventListener('change', function (e) { if (e.target.dataset && e.target.dataset.f) commit(e.target); });
-  els.list.addEventListener('keydown', function (e) {
-    if (e.key !== 'Enter' || !e.target.dataset || !e.target.dataset.f || e.target.tagName === 'SELECT') return;
-    e.preventDefault();
-    var f = e.target.dataset.f;
-    var all = Array.prototype.slice.call(els.list.querySelectorAll('input[data-f="' + f + '"]'));
-    var i = all.indexOf(e.target), next = all[i + 1];
-    commit(e.target);
-    if (next) { next.focus(); next.select(); } else e.target.blur();
+  /* ---------- item list: select / open ---------- */
+  els.list.addEventListener('change', function (e) {
+    if (!e.target.classList.contains('isel')) return;
+    var row = e.target.closest('.irow'); if (!row) return;
+    if (e.target.checked) S.sel[row.dataset.id] = true; else delete S.sel[row.dataset.id];
+    row.classList.toggle('sel', e.target.checked); updateSel();
+  });
+  els.head.addEventListener('change', function (e) {
+    if (e.target.id !== 'sel-all') return;
+    Array.prototype.forEach.call(els.list.querySelectorAll('.irow'), function (r) {
+      if (e.target.checked) S.sel[r.dataset.id] = true; else delete S.sel[r.dataset.id];
+      r.classList.toggle('sel', e.target.checked); r.querySelector('.isel').checked = e.target.checked;
+    });
+    updateSel();
   });
   els.list.addEventListener('click', function (e) {
-    var btn = e.target.closest('[data-act]'); if (!btn) return;
-    var act = btn.dataset.act;
-    if (act === 'more') { S.limit += PAGE; renderList(); return; }
-    var row = btn.closest('.row'); var p = row && byId(row.dataset.id);
-    if (act === 'img' && p) { imgTargetId = p.id; imgInput.click(); return; }
-    if (act === 'track' && p) { p.t = true; p.s = 0; save(); render(); return; }
-    if (act === 'del' && p) {
-      if (btn.dataset.armed === '1') {
-        S.products = S.products.filter(function (x) { return x.id !== p.id; });
-        save(); render(); toast(t('deleted') + ': ' + p.n);
-      } else {
-        btn.dataset.armed = '1'; btn.textContent = t('sure');
-        setTimeout(function () { if (btn.isConnected) { btn.dataset.armed = ''; btn.textContent = '×'; } }, 3000);
-      }
+    if (e.target.closest('[data-act="more"]')) { S.limit += PAGE; renderList(); return; }
+    if (e.target.closest('.ick')) return;
+    var row = e.target.closest('.irow'); if (row) openEdit(row.dataset.id);
+  });
+  $('sel-clear').addEventListener('click', function () { S.sel = {}; renderList(); });
+  $('sel-del').addEventListener('click', function () {
+    var btn = $('sel-del'), n = Object.keys(S.sel).length; if (!n) return;
+    if (btn.dataset.armed !== '1') {
+      btn.dataset.armed = '1'; btn.textContent = t('sure');
+      setTimeout(function () { if (btn.isConnected && btn.dataset.armed === '1') { btn.dataset.armed = ''; btn.textContent = t('del'); } }, 3000);
+      return;
     }
+    S.products = S.products.filter(function (p) { return !S.sel[p.id]; });
+    S.sel = {}; save(); render(); toast(t('deleted') + ': ' + n);
+  });
+  $('qa-del').addEventListener('click', function () {
+    var btn = $('qa-del'), p = S.editId && byId(S.editId); if (!p) return;
+    if (btn.dataset.armed !== '1') {
+      btn.dataset.armed = '1'; btn.textContent = t('sure');
+      setTimeout(function () { if (btn.isConnected && btn.dataset.armed === '1') { btn.dataset.armed = ''; btn.textContent = t('del'); } }, 3000);
+      return;
+    }
+    S.products = S.products.filter(function (x) { return x.id !== p.id; });
+    delete S.sel[p.id]; S.editId = ''; save(); setPSub('list'); toast(t('deleted') + ': ' + p.n);
+  });
+
+  /* ---------- categories screen ---------- */
+  function catCounts() { var c = {}; S.products.forEach(function (p) { c[p.c] = (c[p.c] || 0) + 1; }); return c; }
+  function renderCatsView() {
+    var counts = catCounts();
+    var cats = S.cats.filter(function (c) { return c !== UNCAT || counts[c]; });
+    var h = cats.map(function (c) {
+      var un = c === UNCAT;
+      return '<div class="irow crow' + (S.csel[c] ? ' sel' : '') + '" data-cat="' + esc(c) + '"' + (un ? ' data-un="1"' : '') + '>' +
+        '<label class="ick">' + (un ? '' : '<input type="checkbox" class="csel"' + (S.csel[c] ? ' checked' : '') + ' aria-label="' + esc(catLabel(c)) + '">') + '</label>' +
+        '<div class="i-nm"><b>' + esc(catLabel(c)) + '</b></div><div class="r">' + (counts[c] || 0) + ' ' + esc(t('unit')) + '</div></div>';
+    }).join('');
+    if (!cats.length) h = '<div class="empty">' + esc(t('none')) + '</div>';
+    $('catlist').innerHTML = h; updateCatSel();
+  }
+  function updateCatSel() {
+    var ids = Object.keys(S.csel).filter(function (c) { return S.cats.indexOf(c) >= 0 && c !== UNCAT; });
+    S.csel = {}; ids.forEach(function (c) { S.csel[c] = true; });
+    var n = ids.length, sel = S.cats.filter(function (c) { return c !== UNCAT; }).length;
+    $('cat-top').hidden = n > 0; $('csel-bar').hidden = !n;
+    $('csel-n').textContent = n + ' ' + t('pSel');
+    $('csel-all').checked = n > 0 && n === sel;
+    var d = $('csel-del'); d.dataset.armed = ''; d.textContent = t('del');
+  }
+  $('catlist').addEventListener('change', function (e) {
+    if (!e.target.classList.contains('csel')) return;
+    var row = e.target.closest('.irow'), c = row.dataset.cat;
+    if (e.target.checked) S.csel[c] = true; else delete S.csel[c];
+    row.classList.toggle('sel', e.target.checked); updateCatSel();
+  });
+  $('csel-all').addEventListener('change', function (e) {
+    S.csel = {};
+    if (e.target.checked) S.cats.forEach(function (c) { if (c !== UNCAT) S.csel[c] = true; });
+    renderCatsView();
+  });
+  $('catlist').addEventListener('click', function (e) {
+    if (e.target.closest('.ick')) return;
+    var row = e.target.closest('.irow'); if (!row || row.dataset.un) return;
+    openMgr(row.dataset.cat);
+  });
+  $('cat-add').addEventListener('click', function () { openMgr(); });
+  $('csel-clear').addEventListener('click', function () { S.csel = {}; renderCatsView(); });
+  $('csel-del').addEventListener('click', function () {
+    var btn = $('csel-del'), list = Object.keys(S.csel); if (!list.length) return;
+    if (btn.dataset.armed !== '1') {
+      btn.dataset.armed = '1'; btn.textContent = t('sure');
+      setTimeout(function () { if (btn.isConnected && btn.dataset.armed === '1') { btn.dataset.armed = ''; btn.textContent = t('del'); } }, 3000);
+      return;
+    }
+    var moved = 0;
+    list.forEach(function (c) {
+      S.products.forEach(function (p) { if (p.c === c) { p.c = UNCAT; moved++; } });
+      S.cats = S.cats.filter(function (x) { return x !== c; });
+      if (S.cat === c) S.cat = 'all';
+    });
+    if (moved) ensureUncat();
+    S.csel = {}; save(); populateQaCats(); render(); toast(t('catDeleted') + (moved ? ' · ' + t('moved') : ''));
   });
 
   /* ---------- filters ---------- */
   els.q.addEventListener('input', function () { S.q = els.q.value; S.limit = PAGE; renderList(); });
+  $('pf-cat').addEventListener('change', function (e) { S.cat = e.target.value; S.limit = PAGE; render(); });
+  $('pf-flag').addEventListener('change', function (e) { S.flag = e.target.value; S.limit = PAGE; render(); });
+  $('pf-one').addEventListener('change', function (e) {
+    var v = e.target.value;
+    if (v === 'all') { S.cat = 'all'; S.flag = 'all'; }
+    else if (v.slice(0, 2) === 'c:') { S.cat = v.slice(2); S.flag = 'all'; }
+    else { S.flag = v.slice(2); S.cat = 'all'; }
+    S.limit = PAGE; render();
+  });
   els.cats.addEventListener('click', function (e) {
     var b = e.target.closest('[data-cat]'); if (!b) return;
     S.cat = b.dataset.cat; S.limit = PAGE; render();
@@ -505,25 +697,39 @@ import SEED from './seed.json';
     var k = parseNum(els.qk.value), p = parseNum(els.qp.value), s = parseNum(els.qs.value, true);
     if (k.err || p.err || s.err) { toast(t('badNum')); return; }
     var sku = els.qd.value.trim();
-    if (sku && S.products.some(function (x) { return (x.d || '').toLowerCase() === sku.toLowerCase(); })) { els.qd.focus(); toast(t('skuDup')); return; }
+    if (sku && S.products.some(function (x) { return x.id !== S.editId && (x.d || '').toLowerCase() === sku.toLowerCase(); })) { els.qd.focus(); toast(t('skuDup')); return; }
     var key = name.toLowerCase();
-    if (S.products.some(function (x) { return x.n.toLowerCase() === key; }) && S.dupArmed !== key) {
+    if (S.products.some(function (x) { return x.id !== S.editId && x.n.toLowerCase() === key; }) && S.dupArmed !== key) {
       S.dupArmed = key; setHint(t('dup'), true); return;
     }
     S.dupArmed = ''; setHint('');
     var track = s.v != null;
-    var photo = els.qimg && els.qimg.files && els.qimg.files[0];
-    function finish(imgData) {
+    var photo = rep.mode === 'img' && els.qimg && els.qimg.files && els.qimg.files[0];
+    var repCol = rep.mode === 'col' ? (rep.col || REP_COLS[0]) : '', repShp = rep.mode === 'col' ? rep.shp : '';
+    function finish(imgData, blob) {
       if (newCat) { S.cats.push(cat); ensureUncat(); }
+      if (S.editId) {
+        var ep = byId(S.editId);
+        if (ep) {
+          ep.n = name; ep.c = cat; ep.k = k.v; ep.p = p.v; ep.d = sku;
+          if (!ep.v) { if (s.v != null) { ep.t = true; ep.s = s.v; } else if (ep.t) ep.s = 0; }
+          if (imgData) ep.img = imgData;
+          ep.col = repCol; ep.shp = repShp;
+        }
+        clearForm(); save(); setPSub('list'); toast(t('pSave') + ': ' + name);
+        if (ep && imgData) uploadProductPhoto(ep, blob);
+        return;
+      }
       var prod = { id: 'n' + Date.now() + Math.random().toString(36).slice(2, 6), n: name, c: cat, p: p.v, k: k.v,
-        s: track ? s.v : null, t: track, v: false, d: sku, ts: Date.now(), img: imgData || '' };
+        s: track ? s.v : null, t: track, v: false, d: sku, ts: Date.now(), img: imgData || '', col: repCol, shp: repShp };
       S.products.push(prod);
       if (S.cat !== 'all' && S.cat !== cat) S.cat = 'all';
       S.flag = 'all'; S.q = ''; els.q.value = ''; S.limit = PAGE;
       populateQaCats(cat); els.qnc.value = '';
-      els.qn.value = ''; els.qk.value = ''; els.qp.value = ''; els.qs.value = ''; if (els.qimg) els.qimg.value = ''; els.qd.dataset.touched = ''; fillSku();
+      els.qn.value = ''; els.qk.value = ''; els.qp.value = ''; els.qs.value = ''; if (els.qimg) els.qimg.value = ''; els.qd.dataset.touched = ''; fillSku(); repReset();
       save(); render(); toast(t('added') + ': ' + name); els.qn.focus();
       if (isNarrowP()) setPSub('list');
+      if (imgData) uploadProductPhoto(prod, blob);
     }
     if (photo) readImage(photo, finish); else finish('');
   }
@@ -531,7 +737,7 @@ import SEED from './seed.json';
   els.qa.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' || e.target.tagName === 'BUTTON' || e.target.tagName === 'SELECT' || e.target.type === 'checkbox') return;
     e.preventDefault();
-    var order = [els.qn, els.qnc, els.qk, els.qp, els.qs, els.qd].filter(function (el) { return !el.hidden && !el.closest('[hidden]'); });
+    var order = [els.qn, els.qnc, els.qk, els.qp, els.qs, els.qd].filter(function (el) { return !el.hidden && !el.closest('[hidden]') && el.offsetParent !== null; });
     var i = order.indexOf(e.target);
     if (i >= 0 && i < order.length - 1) { order[i + 1].focus(); } else addProduct();
   });
@@ -540,7 +746,13 @@ import SEED from './seed.json';
 
   /* ---------- manage categories ---------- */
   var lastFocus = null;
-  function openMgr() { lastFocus = document.activeElement; els.mgr.hidden = false; renderMgr(); els.mgrNew.focus(); }
+  function openMgr(focusCat) {
+    lastFocus = document.activeElement; els.mgr.hidden = false; renderMgr();
+    var tgt = null;
+    if (typeof focusCat === 'string') Array.prototype.forEach.call(els.mgrList.querySelectorAll('.mrow'), function (r) { if (r.dataset.cat === focusCat) tgt = r.querySelector('input'); });
+    (tgt || els.mgrNew).focus();
+    if (tgt) tgt.select();
+  }
   function closeMgr() { els.mgr.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
   function renderMgr() {
     var counts = {}; S.products.forEach(function (p) { counts[p.c] = (counts[p.c] || 0) + 1; });
@@ -556,7 +768,7 @@ import SEED from './seed.json';
     S.cats.splice(at, 0, v); ensureUncat();
     els.mgrNew.value = ''; save(); renderMgr(); populateQaCats(); render(); toast(t('catAdded') + ': ' + v);
   }
-  $('mgr-open').addEventListener('click', openMgr);
+  $('mgr-open').addEventListener('click', function () { openMgr(); });
   $('mgr-close').addEventListener('click', closeMgr);
   $('mgr-add').addEventListener('click', addCat);
   els.mgrNew.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addCat(); } });
@@ -662,32 +874,131 @@ import SEED from './seed.json';
     if (sEl.scrim) sEl.scrim.hidden = true;
   }
 
+  /* ---------- open tickets (ယာယီသိမ်းထားတဲ့ အရောင်း စာရင်း) — ဒီစက်ထဲမှာပဲ သိမ်းတယ်၊ stock မထိဘူး ---------- */
+  S.tickets = [];
+  try { var tk0 = JSON.parse(localStorage.getItem(LS_KEY + '_tickets') || '[]'); if (Array.isArray(tk0)) S.tickets = tk0; } catch (e) {}
+  function saveTickets() { try { localStorage.setItem(LS_KEY + '_tickets', JSON.stringify(S.tickets)); } catch (e) {} }
+  function ticketLabel(lines, ts) {
+    var f = lines[0] ? (lines[0].n || t('otherLine')) : '—';
+    return f + (lines.length > 1 ? ' +' + (lines.length - 1) : '') + ' · ' + hm(ts);
+  }
+  function parkCart() {
+    if (!S.cart.length) return false;
+    S.tickets.unshift({ id: 'tk' + Date.now(), ts: Date.now(), lines: JSON.parse(JSON.stringify(S.cart)) });
+    S.cart = []; sEl.rcv.value = ''; saveTickets(); closeCartSheet(); renderSales(); return true;
+  }
+  function resumeTicket(id) {
+    var i = -1; S.tickets.forEach(function (x, k) { if (x.id === id) i = k; });
+    if (i < 0) return;
+    var tk = S.tickets.splice(i, 1)[0];
+    if (S.cart.length) S.tickets.unshift({ id: 'tk' + Date.now(), ts: Date.now(), lines: JSON.parse(JSON.stringify(S.cart)) });
+    S.cart = tk.lines; sEl.rcv.value = ''; saveTickets(); renderSales();
+  }
+  function renderTickets() {
+    var h = '';
+    if (S.cart.length) {
+      h += '<div class="tkm-row cur"><div class="tkm-i"><b>' + esc(t('tkCurrent')) + '</b><span>' + esc(cartCount() + ' ' + t('lines') + ' · ' + money(cartTotal())) + '</span></div>' +
+        '<button type="button" class="btn" data-tk="view">' + esc(t('tkView')) + '</button><button type="button" class="btn" data-tk="park">' + esc(t('tkPark')) + '</button></div>';
+    }
+    h += S.tickets.map(function (x) {
+      var tot = 0; x.lines.forEach(function (l) { tot += lineTotal(l); });
+      return '<div class="tkm-row" data-id="' + esc(x.id) + '"><div class="tkm-i"><b>' + esc(ticketLabel(x.lines, x.ts)) + '</b><span>' + esc(x.lines.length + ' ' + t('lines') + ' · ' + money(Math.round(tot * 100) / 100)) + '</span></div>' +
+        '<button type="button" class="btn primary" data-tk="resume">' + esc(t('tkResume')) + '</button><button type="button" class="btn qa-del" data-tk="del" aria-label="' + esc(t('del')) + '">✕</button></div>';
+    }).join('');
+    if (!S.cart.length && !S.tickets.length) h = '<p class="hint" style="padding:16px">' + esc(t('tkNone')) + '</p>';
+    $('tkm-list').innerHTML = h;
+  }
+  function openTickets() { renderTickets(); $('tkm').hidden = false; }
+  function closeTickets() { $('tkm').hidden = true; }
+  $('tkm').addEventListener('click', function (e) {
+    if (e.target.closest('[data-tkclose]')) { closeTickets(); return; }
+    var b = e.target.closest('[data-tk]'); if (!b) return;
+    var row = b.closest('.tkm-row'), id = row && row.dataset.id, act = b.dataset.tk;
+    if (act === 'view') { closeTickets(); if (isPhone()) openCartSheet(); else $('cart').scrollIntoView({ block: 'nearest' }); }
+    else if (act === 'park') { parkCart(); toast(t('tkParked')); renderTickets(); }
+    else if (act === 'resume') { resumeTicket(id); closeTickets(); }
+    else if (act === 'del') {
+      if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = t('sure'); setTimeout(function () { if (b.isConnected) { b.dataset.armed = ''; b.textContent = '✕'; } }, 3000); return; }
+      S.tickets = S.tickets.filter(function (x) { return x.id !== id; }); saveTickets(); renderTickets(); updateTotals();
+    }
+  });
+  $('tk-park').addEventListener('click', function () { if (parkCart()) toast(t('tkParked')); });
+  $('tk-open').addEventListener('click', openTickets);
+
+  /* ---------- repair: phone top bar (open jobs + charge) ---------- */
+  function updateRBar() {
+    var narrow = !(window.matchMedia && window.matchMedia('(min-width: 961px)').matches);
+    var show = S.tab === 'repair' && narrow;
+    $('rp-bar').hidden = !show; document.body.classList.toggle('has-rbar', show);
+    $('rb-amt').textContent = $('rp-total').textContent;
+    $('rb-n').textContent = S.repairs.filter(function (r) { return r.status === 'open' && !r.void; }).length;
+  }
+  new MutationObserver(updateRBar).observe($('rp-total'), { childList: true, characterData: true, subtree: true });
+  new MutationObserver(updateRBar).observe($('rp-open'), { childList: true, subtree: true });
+  window.addEventListener('resize', updateRBar);
+  $('rb-jobs').addEventListener('click', function () { var c = $('rp-open').closest('.card'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('rb-go').addEventListener('click', function () { var b = document.querySelector('#view-repair .rp-bill'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+
+  function isPhone() { return !!(window.matchMedia && window.matchMedia('(max-width: 720px)').matches); }
   function setTab(tab) {
-    S.tab = (tab === 'sales' || tab === 'purchase' || tab === 'receipts') ? tab : 'products';
+    if (typeof AU !== 'undefined' && AU && !AU.can(tab)) tab = 'sales';
+    S.tab = (tab === 'sales' || tab === 'purchase' || tab === 'receipts' || tab === 'repair' || tab === 'reports' || tab === 'suppliers' || tab === 'customers' || tab === 'settings' || tab === 'shift') ? tab : 'products';
     $('view-products').hidden = S.tab !== 'products';
     $('view-sales').hidden = S.tab !== 'sales';
     $('view-purchase').hidden = S.tab !== 'purchase';
     $('view-receipts').hidden = S.tab !== 'receipts';
+    $('view-repair').hidden = S.tab !== 'repair';
+    $('view-reports').hidden = S.tab !== 'reports';
+    $('view-suppliers').hidden = S.tab !== 'suppliers';
+    $('view-customers').hidden = S.tab !== 'customers';
+    $('view-settings').hidden = S.tab !== 'settings';
+    $('view-shift').hidden = S.tab !== 'shift';
+    if (S.tab === 'purchase' || S.tab === 'suppliers') { $('nav-qsub').hidden = false; document.querySelector('#nav [data-tab="purchase"]').setAttribute('aria-expanded', 'true'); }
+    Array.prototype.forEach.call(document.querySelectorAll('#nav [data-qnav]'), function (b) {
+      if ((b.dataset.qnav === 'sup') === (S.tab === 'suppliers') && (S.tab === 'suppliers' || S.tab === 'purchase')) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    if (S.tab === 'reports') { $('nav-xsub').hidden = false; document.querySelector('#nav [data-tab="reports"]').setAttribute('aria-expanded', 'true'); }
     if (S.tab === 'purchase') initPForm();
-    if (S.tab === 'products') setPSub('home');
+    if (S.tab === 'products') { var pw = S.pwant || 'list'; S.pwant = ''; setPSub(pw); var ps = $('nav-psub'); ps.hidden = false; document.querySelector('#nav [data-tab="products"]').setAttribute('aria-expanded', 'true'); }
     Array.prototype.forEach.call(document.querySelectorAll('#nav [data-tab]'), function (b) {
       if (b.dataset.tab === S.tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
     closeNav();
     try { if (location.hash !== '#' + S.tab) location.hash = S.tab; } catch (e) {}
     render();
+    updateRBar();
     if (S.tab !== 'sales') { sEl.bar.hidden = true; document.body.classList.remove('has-bar'); closeCartSheet(); }
     if (S.tab === 'sales' && window.matchMedia && window.matchMedia('(pointer: fine)').matches) sEl.sq.focus();
     if (S.tab === 'purchase' && window.matchMedia && window.matchMedia('(pointer: fine)').matches) $('pq').focus();
     if (S.tab === 'receipts' && window.matchMedia && window.matchMedia('(pointer: fine)').matches) { var rq = $('r-q'); if (rq) rq.focus(); }
+    if (S.tab === 'repair' && window.matchMedia && window.matchMedia('(pointer: fine)').matches) $('rp-q').focus();
   }
   Array.prototype.forEach.call(document.querySelectorAll('#nav [data-tab]'), function (b) {
     b.addEventListener('click', function () {
       if (b.dataset.tab === 'receipts') {
+        if (isPhone()) { S.rhome = true; setTab('receipts'); return; }   // ဖုန်း: List View ဖွင့်
         var sub = $('nav-rsub'); sub.hidden = !sub.hidden; b.setAttribute('aria-expanded', String(!sub.hidden)); return;
+      }
+      if (b.dataset.tab === 'purchase') {
+        var qs = $('nav-qsub'); qs.hidden = !qs.hidden; b.setAttribute('aria-expanded', String(!qs.hidden)); return;
+      }
+      if (b.dataset.tab === 'reports') {
+        var xs = $('nav-xsub'); xs.hidden = !xs.hidden; b.setAttribute('aria-expanded', String(!xs.hidden)); return;
+      }
+      if (b.dataset.tab === 'products') {
+        var ps = $('nav-psub'); ps.hidden = !ps.hidden; b.setAttribute('aria-expanded', String(!ps.hidden)); return;
       }
       setTab(b.dataset.tab);
     });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#nav [data-qnav]'), function (b) {
+    b.addEventListener('click', function () { setTab(b.dataset.qnav === 'sup' ? 'suppliers' : 'purchase'); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#nav [data-xnav]'), function (b) {
+    b.addEventListener('click', function () { X.setSub(b.dataset.xnav); setTab('reports'); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#nav [data-pnav]'), function (b) {
+    b.addEventListener('click', function () { S.pwant = b.dataset.pnav; setTab('products'); });
   });
   Array.prototype.forEach.call(document.querySelectorAll('#nav [data-rnav]'), function (b) {
     b.addEventListener('click', function () { S.rsub = b.dataset.rnav; setTab('receipts'); });
@@ -707,7 +1018,7 @@ import SEED from './seed.json';
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && navEl.classList.contains('open')) { closeNav(); navBtn.focus(); } });
   window.addEventListener('hashchange', function () {
     var h = location.hash.replace('#', '');
-    if ((h === 'sales' || h === 'products' || h === 'purchase' || h === 'receipts') && h !== S.tab) setTab(h);
+    if ((h === 'sales' || h === 'products' || h === 'purchase' || h === 'receipts' || h === 'repair' || h === 'reports' || h === 'suppliers' || h === 'customers' || h === 'settings' || h === 'shift') && h !== S.tab) setTab(h);
   });
 
   function pickerRows() {
@@ -757,6 +1068,11 @@ import SEED from './seed.json';
     sel.innerHTML = h; sel.value = S.scat;
   }
 
+  function pickThumb(p) {
+    if (p.img) return '<img src="' + esc(p.img) + '" alt="" loading="lazy">';
+    var bg = p.col || '#C7CCD1';
+    return '<span class="pk-ph" style="background:' + esc(bg) + '">' + esc((p.n || '?').trim().charAt(0).toUpperCase()) + '</span>';
+  }
   function renderPicker() {
     var rows = pickerRows();
     if (!rows.length) { sEl.pick.innerHTML = '<p class="hint" style="padding:14px">' + esc(t('none')) + '</p>'; return; }
@@ -765,6 +1081,7 @@ import SEED from './seed.json';
       var out = p.t && !p.v && p.s != null && p.s <= 0;
       h += '<button type="button" class="pick' + (out ? ' out' : '') + '" data-id="' + esc(p.id) + '">' +
         (out ? '<span class="pk-flag bad">' + esc(t('lowStock')) + '</span>' : (p.p == null ? '<span class="pk-flag">' + esc(t('pickVar')) + '</span>' : '')) +
+        '<span class="pk-img">' + pickThumb(p) + '</span>' +
         '<span class="pk-n">' + esc(p.n) + '</span></button>';
     });
     h += '</div>';
@@ -789,8 +1106,17 @@ import SEED from './seed.json';
   function renderCart() {
     if (!S.cart.length) sEl.lines.innerHTML = '<p class="hint" style="padding:10px 0">' + esc(t('cartEmpty')) + '</p>';
     else sEl.lines.innerHTML = S.cart.map(lineHtml).join('');
-    updateTotals();
+    renderSPay(); updateTotals();
   }
+  function payLbl(p) { return (typeof ST !== 'undefined' && ST && ST.payLabel) ? ST.payLabel(p) : p; }
+  function renderSPay() {
+    var box = $('s-paypills'); if (!box) return;
+    var L = S.payTypes || ['cash'];
+    if (L.indexOf(S.spay) < 0) S.spay = 'cash';
+    box.hidden = L.length < 2;
+    box.innerHTML = L.map(function (p) { return '<button type="button" data-p="' + esc(p) + '" aria-pressed="' + (S.spay === p) + '">' + esc(payLbl(p)) + '</button>'; }).join('');
+  }
+  $('s-paypills').addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (!b) return; S.spay = b.dataset.p; renderSPay(); });
 
   function updateTotals() {
     var total = cartTotal(), missing = cartMissing(), empty = !S.cart.length;
@@ -813,7 +1139,8 @@ import SEED from './seed.json';
     var show = S.tab === 'sales' && narrow;
     sEl.bar.hidden = !show; document.body.classList.toggle('has-bar', show);
     sEl.barSum.textContent = cartCount() + ' ' + t('lines') + ' · ' + money(total);
-    $('cb-cnt').textContent = cartCount() + ' ' + t('lines'); $('cb-amt').textContent = money(total); $('cb-sell').disabled = sEl.sell.disabled; $('cb-go').disabled = empty;
+    $('cb-cnt').textContent = S.tickets.length; $('cb-amt').textContent = money(total); $('cb-sell').disabled = sEl.sell.disabled; $('cb-go').disabled = false;
+    $('tk-n').textContent = S.tickets.length ? '(' + S.tickets.length + ')' : ''; $('tk-park').disabled = empty;
     if (empty) closeCartSheet();
   }
 
@@ -874,8 +1201,8 @@ import SEED from './seed.json';
       if (p && p.t && !p.v && p.s != null) { p.s = Math.round((p.s - l.q) * 100) / 100; o.dec = true; }
       return o;
     });
-    var sale = { id: 'x' + now, no: day + '-' + String(maxN + 1).padStart(3, '0'), ts: now, lines: lines, total: cartTotal(), rcv: (r.v != null && !r.err) ? r.v : null, void: false, refunds: [] };
-    S.sales.push(sale); S.cart = []; S.last = sale.id; sEl.rcv.value = '';
+    var sale = { id: 'x' + now, no: day + '-' + String(maxN + 1).padStart(3, '0'), ts: now, lines: lines, total: cartTotal(), rcv: (r.v != null && !r.err) ? r.v : null, void: false, refunds: [], pay: S.spay || 'cash', by: (curStaff() || {}).name || '', uid: (curStaff() || {}).id || '' };
+    S.sales.push(sale); S.cart = []; S.last = sale.id; sEl.rcv.value = ''; S.spay = 'cash';
     save(); renderSales();
     toast(t('sold') + ' ' + sale.no);
     if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) { S.sq = ''; sEl.sq.value = ''; sEl.sq.focus(); }
@@ -888,12 +1215,13 @@ import SEED from './seed.json';
       var p = l.pid ? byId(l.pid) : null;
       if (l.dec && p && p.s != null) p.s = Math.round((p.s + l.q) * 100) / 100;
     });
-    s.void = true; save(); render(); toast(t('voidDone'));
+    s.void = true; audit('void', 'sale', s.no, { total: s.total, by: s.by || '', lines: s.lines.map(function (l) { return l.n + ' ×' + l.q; }) });
+    save(); render(); toast(t('voidDone'));
   }
 
   function voucherText(s) {
     var rows = s.lines.map(function (l) { return l.n + '  ' + fmt(l.q) + ' × ' + fmt(l.p) + ' = ' + fmt(Math.round(l.q * l.p * 100) / 100); });
-    var out = [t('voucher') + ' ' + s.no, dmy(s.ts) + ' ' + hm(s.ts), ''].concat(rows, ['', t('total') + ': ' + money(s.total)]);
+    var out = [t('voucher') + ' ' + s.no, dmy(s.ts) + ' ' + hm(s.ts) + (s.by ? ' · ' + s.by : ''), ''].concat(rows, ['', t('total') + ': ' + money(s.total)]);
     if (s.rcv != null) out.push(t('received') + ' ' + fmt(s.rcv), t('change') + ': ' + money(Math.max(0, s.rcv - s.total)));
     var refTot = saleRefundTotal(s);
     if (refTot > 0) {
@@ -912,11 +1240,12 @@ import SEED from './seed.json';
   function retotal(s) { s.total = Math.round(s.lines.reduce(function (a, l) { return a + lineTotal(l); }, 0) * 100) / 100; }
   function removeSaleLines(id, idxs) {
     var s = findSale(id); if (!s || s.void || !idxs.length) return;
-    var keep = [], map = {};
+    var keep = [], map = {}, oldTotal = s.total, gone = [];
     s.lines.forEach(function (l, i) {
       if (idxs.indexOf(i) >= 0 && lineRefundedQty(s, i) === 0) {
         var p = l.pid ? byId(l.pid) : null;
         if (l.dec && p && p.s != null) p.s = Math.round((p.s + l.q) * 100) / 100;
+        gone.push(l.n + ' ×' + l.q + ' @' + l.p);
         return;
       }
       map[i] = keep.length; keep.push(l);
@@ -924,6 +1253,7 @@ import SEED from './seed.json';
     (s.refunds || []).forEach(function (r) { r.li = map[r.li]; });
     s.lines = keep; retotal(s);
     if (!keep.length) s.void = true;
+    audit(s.void ? 'void' : 'edit', 'sale', s.no, { removed: gone, total_before: oldTotal, total_after: s.total, by: s.by || '' });
     vchSel = []; save(); render();
     if (s.void) closeVoucher(); else openVoucher(id);
     toast(t('lineDone'));
@@ -934,7 +1264,9 @@ import SEED from './seed.json';
     var nq = Math.round((l.q + d) * 100) / 100; if (nq <= 0) return;
     var p = l.pid ? byId(l.pid) : null;
     if (l.dec && p && p.s != null) p.s = Math.round((p.s - d) * 100) / 100;
-    l.q = nq; retotal(s); save(); render(); openVoucher(id);
+    var oq = l.q, ot = s.total; l.q = nq; retotal(s);
+    audit('edit', 'sale', s.no, { item: l.n, qty_before: oq, qty_after: nq, total_before: ot, total_after: s.total, by: s.by || '' });
+    save(); render(); openVoucher(id);
   }
   function applyRefund(id, li, qty, note) {
     var s = null; S.sales.forEach(function (x) { if (x.id === id) s = x; });
@@ -944,6 +1276,7 @@ import SEED from './seed.json';
     if (l.dec) { var p = l.pid ? byId(l.pid) : null; if (p && p.s != null) p.s = Math.round((p.s + qty) * 100) / 100; }
     if (!Array.isArray(s.refunds)) s.refunds = [];
     s.refunds.push({ id: 'r' + Date.now() + Math.random().toString(36).slice(2, 6), li: li, ts: Date.now(), q: qty, p: l.p, amt: Math.round(qty * l.p * 100) / 100, note: (note || '').trim() });
+    audit('refund', 'sale', s.no, { item: l.n, qty: qty, amount: Math.round(qty * l.p * 100) / 100, note: (note || '').trim(), by: s.by || '' });
     save(); render(); vchRefundLi = -1; openVoucher(id); toast(t('refundDone'));
     return true;
   }
@@ -954,7 +1287,7 @@ import SEED from './seed.json';
     vchSale = s; vchPur = null;
     var editable = !s.void;
     var h = '<div class="rc-shop">' + esc(t('title')) + '</div><h2 id="vch-title">' + esc(t('voucher')) + ' ' + esc(s.no) + (s.void ? ' · ' + esc(t('void')) : '') + '</h2>' +
-      '<div class="v-meta"><span>' + esc(dmy(s.ts)) + ' ' + esc(hm(s.ts)) + '</span></div><div class="v-lines">';
+      '<div class="v-meta"><span>' + esc(dmy(s.ts)) + ' ' + esc(hm(s.ts)) + '</span><span>' + esc(payLbl(s.pay || 'cash')) + '</span>' + (s.by ? '<span>' + esc(t('issuedBy')) + ': <b>' + esc(s.by) + '</b></span>' : '') + '</div><div class="v-lines">';
     s.lines.forEach(function (l, i) {
       var refunded = editable ? lineRefundedQty(s, i) : 0;
       var remain = Math.round((l.q - refunded) * 100) / 100;
@@ -1032,12 +1365,12 @@ import SEED from './seed.json';
   sEl.vchBody.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && (e.target.id === 'rf-qty' || e.target.id === 'rf-note')) { e.preventDefault(); var b = sEl.vchBody.querySelector('[data-act="rf-confirm"]'); if (b) b.click(); }
   });
-  function closeVoucher() { sEl.vch.hidden = true; vchSale = null; vchPur = null; vchRefundLi = -1; vchSel = []; }
+  function closeVoucher() { sEl.vch.hidden = true; vchSale = null; vchPur = null; vchRefundLi = -1; vchSel = []; if (R) R.clear(); }
   $('vch-close').addEventListener('click', closeVoucher);
   sEl.vch.addEventListener('click', function (e) { if (e.target === sEl.vch) closeVoucher(); });
   $('vch-copy').addEventListener('click', function () {
-    if (!vchSale && !vchPur) return;
-    var txt = vchPur ? purchaseText(vchPur) : voucherText(vchSale);
+    if (!vchSale && !vchPur && !(R && R.current())) return;
+    var txt = vchPur ? purchaseText(vchPur) : (vchSale ? voucherText(vchSale) : R.text());
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast(t('copiedTxt')); }, function () { toast(t('exportFail')); });
     else toast(t('exportFail'));
   });
@@ -1107,7 +1440,7 @@ import SEED from './seed.json';
       else { b.dataset.armed = '1'; b.textContent = t('sure'); setTimeout(function () { if (b.isConnected) { b.dataset.armed = ''; b.textContent = t('void'); } }, 3000); }
     }
   });
-  $('cb-go').addEventListener('click', openCartSheet);
+  $('cb-go').addEventListener('click', openTickets);
   $('cb-sell').addEventListener('click', function () { completeSale(); closeCartSheet(); });
   function setHH() { var h = document.querySelector('.top'); if (h) document.documentElement.style.setProperty('--hh', h.offsetHeight + 'px'); }
   setHH(); window.addEventListener('resize', setHH);
@@ -1185,7 +1518,7 @@ import SEED from './seed.json';
     var list = purchasesSorted(), sum = 0;
     list.forEach(function (b) { if (!b.void) sum += b.total; });
     pEl.histSum.textContent = money(sum);
-    var sups = {}; S.purchases.forEach(function (b) { if (b.sup) sups[b.sup] = 1; });
+    var sups = {}; S.suppliers.forEach(function (s) { sups[s.name] = 1; }); S.purchases.forEach(function (b) { if (b.sup) sups[b.sup] = 1; });
     pEl.sl.innerHTML = Object.keys(sups).map(function (x) { return '<option value="' + esc(x) + '">'; }).join('');
     if (!list.length) { pEl.hist.innerHTML = '<p class="hint" style="padding:14px">' + esc(t('noPurch')) + '</p>'; return; }
     pEl.hist.innerHTML = list.slice(0, 30).map(function (b) {
@@ -1243,7 +1576,7 @@ import SEED from './seed.json';
       return o;
     });
     var rec = { id: 'b' + now, no: 'PUR-' + day + '-' + String(maxN + 1).padStart(3, '0'), ts: ts, sup: pEl.sup.value.trim(), ref: pEl.ref.value.trim(),
-      who: pEl.who.value.trim(), lines: lines, total: pTotal(), void: false };
+      who: pEl.who.value.trim() || (curStaff() || {}).name || '', lines: lines, total: pTotal(), void: false, by: (curStaff() || {}).name || '', uid: (curStaff() || {}).id || '' };
     S.purchases.push(rec); S.pcart = []; S.plast = rec.id;
     pEl.ref.value = ''; pEl.date.value = nowDate(); pEl.time.value = nowTime();
     save(); populateQaCats(); renderPurchase(); toast(t('pSaved') + ' ' + rec.no);
@@ -1258,7 +1591,8 @@ import SEED from './seed.json';
       if (l.add && p.s != null) p.s = Math.round((p.s - l.q) * 100) / 100;
       if ('ok' in l && p.k === l.c) p.k = l.ok;
     });
-    b.void = true; save(); render(); toast(t('pVoidDone'));
+    b.void = true; audit('void', 'purchase', b.no, { total: b.total, by: b.by || '', supplier: b.sup || '' });
+    save(); render(); toast(t('pVoidDone'));
   }
 
   function purchaseText(b) {
@@ -1342,9 +1676,14 @@ import SEED from './seed.json';
   function renderReceipts() {
     var listEl = $('r-list'), sumEl = $('r-sum'), titleEl = $('r-title');
     if (!listEl) return;
+    var home = !!S.rhome && isPhone();
+    $('view-receipts').classList.toggle('rhome', home);
+    $('r-bar-title').textContent = t(S.rsub === 'sales' ? 'rSales' : (S.rsub === 'repair' ? 'rRepair' : 'rPurchase'));
+    if (home) return;                                  // ဖုန်း: အမျိုးအစား List View ပဲပြ
     Array.prototype.forEach.call(document.querySelectorAll('[data-rsub]'), function (b) {
-      b.setAttribute('aria-pressed', String(b.dataset.rsub === S.rsub));
+      if (b.dataset.rsub === S.rsub) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
+    if (S.rsub === 'repair') { R.renderReceipts(); return; }
     titleEl.textContent = t(S.rsub === 'sales' ? 'rSales' : 'rPurchase');
 
     var q = S.rq.trim().toLowerCase(), rows, sum = 0;
@@ -1396,31 +1735,59 @@ import SEED from './seed.json';
   Array.prototype.forEach.call(document.querySelectorAll('[data-rsub]'), function (b) {
     b.addEventListener('click', function () { S.rsub = b.dataset.rsub; renderReceipts(); });
   });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-rhome]'), function (b) {
+    b.addEventListener('click', function () { S.rsub = b.dataset.rhome; S.rhome = false; renderReceipts(); window.scrollTo(0, 0); });
+  });
+  $('r-back').addEventListener('click', function () { S.rhome = true; renderReceipts(); window.scrollTo(0, 0); });
   var rqEl = $('r-q');
   if (rqEl) rqEl.addEventListener('input', function () { S.rq = rqEl.value; renderReceipts(); });
   var rlistEl = $('r-list');
-  function openRow(row) { if (!row) return; if (row.dataset.kind === 'sale') openVoucher(row.dataset.id); else openPVoucher(row.dataset.id); }
+  function openRow(row) { if (!row) return; if (row.dataset.kind === 'sale') openVoucher(row.dataset.id); else if (row.dataset.kind === 'repair') R.openVoucher(row.dataset.id); else openPVoucher(row.dataset.id); }
   if (rlistEl) {
     rlistEl.addEventListener('click', function (e) { openRow(e.target.closest('.rrow')); });
     rlistEl.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { var r = e.target.closest('.rrow'); if (r) { e.preventDefault(); openRow(r); } } });
   }
 
+  /* ---------- repair (service) screen: src/repair.js ---------- */
+  Object.assign(I18N.my, { repTitle: 'POS ပေါ်ရှိ ပုံစံ', repCol: 'အရောင်နှင့် ပုံသဏ္ဌာန်', repImg: 'ပုံ', tkOpen: 'ဖွင့်ထားသော စာရင်း', tkCharge: 'ငွေရှင်းမည်', tkPark: 'ယာယီသိမ်းမည်', tkCurrent: 'ယခု လုပ်နေသော စာရင်း', tkResume: 'ဆက်လုပ်', tkView: 'ကြည့်မည်',
+    tkNone: 'ယာယီသိမ်းထားတဲ့ စာရင်း မရှိပါ', tkParked: 'ယာယီ သိမ်းပြီး', rbJobs: 'ဖွင့်ထားသော အလုပ်', pItems: 'ပစ္စည်းစာရင်း', pCats: 'အမျိုးအစား', pAddItem: 'ပစ္စည်းထည့်ရန်', pAddCat: 'အမျိုးအစား ထည့်ရန်',
+    pStockAll: 'လက်ကျန် အခြေအနေ', pSel: 'ရွေးထား', pEdit: 'ပစ္စည်း ပြင်ရန်', pSave: 'သိမ်းမည်', pItemsH: 'ပစ္စည်းအရေအတွက်' });
+  Object.assign(I18N.th, { repTitle: 'การแสดงผลบน POS', repCol: 'สีและรูปทรง', repImg: 'รูปภาพ', tkOpen: 'บิลที่เปิดไว้', tkCharge: 'ชำระเงิน', tkPark: 'พักบิล', tkCurrent: 'บิลปัจจุบัน', tkResume: 'เปิดต่อ', tkView: 'ดู',
+    tkNone: 'ไม่มีบิลที่พักไว้', tkParked: 'พักบิลแล้ว', rbJobs: 'งานที่เปิดอยู่', pItems: 'รายการสินค้า', pCats: 'หมวดหมู่', pAddItem: 'เพิ่มสินค้า', pAddCat: 'เพิ่มหมวดหมู่',
+    pStockAll: 'สถานะสต็อก', pSel: 'เลือกแล้ว', pEdit: 'แก้ไขสินค้า', pSave: 'บันทึก', pItemsH: 'จำนวนสินค้า' });
+  var AU = null;
+  var ST = initSettings({ S: S, I18N: I18N, $: $, esc: esc, t: t, toast: toast, save: save, key: LS_KEY + '_settings', staffUI: function (el) { if (AU) AU.renderStaff(el); } });
+  var R = initRepair({ staff: curStaff, audit: audit, S: S, I18N: I18N, $: $, esc: esc, fmt: fmt, money: money, parseNum: parseNum, t: t, byId: byId, save: save, toast: toast,
+    ymd: ymd, hm: hm, dmy: dmy, p2: p2, setTab: setTab, render: render, closeModal: closeVoucher, catLabel: catLabel });
+
+  AU = initAuth({ S: S, I18N: I18N, $: $, esc: esc, t: t, money: money, fmt: fmt, parseNum: parseNum, toast: toast, hm: hm, dmy: dmy, key: LS_KEY + '_auth', setTab: setTab, render: render, db: DB });
+
+  var X = initReports({ S: S, I18N: I18N, $: $, esc: esc, money: money, t: t, ymd: ymd, dmy: dmy, hm: hm, byId: byId, catLabel: catLabel, toast: toast,
+    openDoc: function (kind, id) { if (kind === 'repair') R.openVoucher(id); else openVoucher(id); } });
+
+  var SP = initSuppliers({ S: S, I18N: I18N, $: $, esc: esc, money: money, t: t, save: save, toast: toast });
+
+  var CU = initCustomers({ S: S, I18N: I18N, $: $, esc: esc, money: money, t: t, save: save, toast: toast });
+
   /* ---------- boot ---------- */
   $('sync').addEventListener('click', async function () { if (ready) await syncNow(); refreshRemote(true); });
+  if ('serviceWorker' in navigator && import.meta.env.PROD) window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
   (async function boot() {
     try { var l = localStorage.getItem(LANG_KEY); if (l === 'my' || l === 'th') S.lang = l; } catch (e) {}
     if (DB) {
       document.querySelector('.foot .sp').dataset.t = 'liveNote';
       $('modetag').dataset.t = 'live'; $('reset').hidden = true;
       setSync('busy');
-      try { await loadRemote(); setSync('ok'); }
-      catch (e) { console.error(e); setSync('err'); S.products = []; S.cats = []; toast(t('syncBoot')); }
+      try { await loadRemote(); setSync(unsynced ? 'err' : 'ok'); }
+      catch (e) { console.error(e); setSync('err'); if (!ready) { S.products = []; S.cats = []; toast(t('syncBoot')); } }
+      window.addEventListener('online', function () { if (unsynced || pending) syncNow(); else refreshRemote(); });
+      window.addEventListener('pagehide', writeCache);
       setInterval(refreshRemote, 30000);
       document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') refreshRemote(); });
     } else load();
     ensureUncat();
     if (DB && ready) save();
-    var h = location.hash.replace('#', ''); setTab(h === 'products' || h === 'purchase' || h === 'receipts' ? h : 'sales');
+    var h = location.hash.replace('#', ''); setTab(h === 'products' || h === 'purchase' || h === 'receipts' || h === 'repair' || h === 'reports' || h === 'suppliers' || h === 'customers' || h === 'settings' || h === 'shift' ? h : 'sales');
     applyLang();
     if (S.tab === 'products' && window.matchMedia && window.matchMedia('(pointer: fine)').matches) els.q.focus();
   })();
