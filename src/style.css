@@ -524,11 +524,32 @@ h1 { color: inherit; font-size: 1.15rem; text-wrap: auto; }
 
 #rv-print { display: none; }
 @media print {
-  @page { size: A5; margin: 8mm; }
+  @page { size: A4; margin: 10mm; }
   body.printing-rp > *:not(#rv-print) { display: none !important; }
   body.printing-rp #rv-print { display: block; }
   body.printing-rp .bill { border: 0; padding: 0; font-size: 12pt; }
   body.printing-rp { background: #fff; }
+}
+
+/* ---------- print templates ---------- */
+/* Invoice (repair bill, A4): #rv-print + body.printing-rp  (rules above; the page size is set from Settings -> Invoice Printer) */
+/* Receipt (sales voucher, 58 / 80 mm thermal): #rc-print + body.printing-rc — no margins, the page is exactly the paper width */
+#rc-print { display: none; }
+.rcp-slip { box-sizing: border-box; width: 100%; padding: 2mm 2.5mm 8mm; background: #fff; color: #000; font-family: "Noto Sans Myanmar", "Myanmar Text", "Noto Sans Thai", "Inter", system-ui, sans-serif; font-size: 10pt; line-height: 1.5; }
+.rcp-slip.w80 { font-size: 11pt; }
+.rcp-slip .rs-logo { display: block; margin: 0 auto 2mm; max-width: 55%; max-height: 22mm; object-fit: contain; filter: grayscale(1) contrast(1.4); }
+.rcp-slip .rs-shop { text-align: center; font-weight: 700; font-size: 1.2em; overflow-wrap: anywhere; }
+.rcp-slip .rs-rule { border-top: 1px dashed #000; margin: 1.5mm 0; }
+.rcp-slip .rs-row { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+.rcp-slip .rs-row.b { font-weight: 700; font-size: 1.1em; }
+.rcp-slip .rs-row span:last-child { white-space: nowrap; }
+.rcp-slip .rs-n { overflow-wrap: anywhere; }
+.rcp-slip .rs-void { text-align: center; font-weight: 700; }
+.rcp-slip .rs-thx { text-align: center; }
+@media print {
+  body.printing-rc > *:not(#rc-print) { display: none !important; }
+  body.printing-rc #rc-print { display: block; }
+  body.printing-rc { background: #fff; margin: 0; }
 }
 
 /* ---------- ပြင်ဆင်ရေး layout v2: ဘယ် = ဖောင်၊ ညာ = ဘီလ် (အရောင်းစာရင်းလို) ---------- */

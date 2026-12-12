@@ -434,6 +434,7 @@ export function initRepair(c) {
   });
 
   function printBill(r) {
+    if (c.printInvoice) { c.printInvoice(billHtml(r)); return; }      // Settings -> Invoice Printer (A4: browser / QZ Tray)
     E.print.innerHTML = billHtml(r);
     const off = () => { document.body.classList.remove('printing-rp'); window.removeEventListener('afterprint', off); };
     window.addEventListener('afterprint', off);
@@ -610,6 +611,6 @@ export function initRepair(c) {
   if (isMob()) syncPh();
   return {
     render: renderAll, renderReceipts, openVoucher, text,
-    current: () => cur, clear: () => { cur = null; },
+    current: () => cur, clear: () => { cur = null; }, print: () => { if (cur) printBill(cur); },
   };
 }

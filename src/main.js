@@ -7,6 +7,7 @@ import { initSuppliers } from './suppliers.js';
 import { initCustomers } from './customers.js';
 import { initSettings } from './settings.js';
 import { initPrinter } from './printer.js';
+import { initPrint } from './print.js';
 import { initAuth } from './auth.js';
 
 (function () {
@@ -1223,12 +1224,17 @@ import { initAuth } from './auth.js';
     document.title = nm;
   }
   var PR = initPrinter({ S: S, t: t, money: money, fmt: fmt, lineTotal: lineTotal, dmy: dmy, hm: hm, payLbl: payLbl });
+  // printer profiles: receipt (sales, 58/80mm) and invoice (repair, A4) — see print.js + Settings -> ပရင်တာများ
+  var PRN = initPrint({ S: S, t: t, esc: esc, money: money, fmt: fmt, lineTotal: lineTotal, dmy: dmy, hm: hm, payLbl: payLbl, bt: PR });
+  function printFail(e) {
+    var m = e && e.message || '';
+    toast(m === 'need_pair' ? t('prPair') : /^qz_/.test(m) ? t('prQzFail') : (e && e.name === 'NotFoundError') ? '' : t('prFail'));
+  }
   function printSale(s, gesture) {
     if (!s) return;
-    PR.print(s, gesture).then(function () { toast(t('prDone')); }).catch(function (e) {
-      toast(e && e.message === 'need_pair' ? t('prPair') : (e && e.name === 'NotFoundError') ? '' : t('prFail'));
-    });
+    PRN.receipt(s, gesture).then(function () { toast(t('prDone')); }).catch(printFail);
   }
+  function printInvoice(html) { PRN.invoice(html).catch(printFail); }
   function payLbl(p) { return (typeof ST !== 'undefined' && ST && ST.payLabel) ? ST.payLabel(p) : p; }
   function renderSPay() {
     var box = $('s-paypills'); if (!box) return;
@@ -1327,7 +1333,7 @@ import { initAuth } from './auth.js';
     S.sales.push(sale); S.cart = []; S.last = sale.id; sEl.rcv.value = ''; S.spay = 'cash';
     save(); renderSales();
     toast(t('sold') + ' ' + sale.no);
-    if (S.shop && S.shop.auto && PR.supported()) printSale(sale, true);
+    if (S.shop && S.shop.auto && PRN.canAuto()) printSale(sale, true);
     if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) { S.sq = ''; sEl.sq.value = ''; sEl.sq.focus(); }
   }
 
@@ -1491,7 +1497,10 @@ import { initAuth } from './auth.js';
   function closeVoucher() { sEl.vch.hidden = true; vchSale = null; vchPur = null; vchRefundLi = -1; vchSel = []; if (R) R.clear(); }
   $('vch-close').addEventListener('click', closeVoucher);
   sEl.vch.addEventListener('click', function (e) { if (e.target === sEl.vch) closeVoucher(); });
-  $('vch-print').addEventListener('click', function () { if (vchSale && !vchPur) printSale(vchSale, true); });
+  $('vch-print').addEventListener('click', function () {
+    if (vchSale && !vchPur) printSale(vchSale, true);          // sales voucher -> Receipt Printer
+    else if (!vchSale && !vchPur && R && R.current()) R.print();   // repair bill -> Invoice Printer
+  });
   $('vch-copy').addEventListener('click', function () {
     if (!vchSale && !vchPur && !(R && R.current())) return;
     var txt = vchPur ? purchaseText(vchPur) : (vchSale ? voucherText(vchSale) : R.text());
@@ -1923,8 +1932,8 @@ import { initAuth } from './auth.js';
     pStockAll: 'สถานะสต็อก', pSel: 'เลือกแล้ว', pEdit: 'แก้ไขสินค้า', pSave: 'บันทึก', pItemsH: 'จำนวนสินค้า',
     tkmClear: 'ล้างตั๋ว', tkmEdit: 'แก้ไขชื่อตั๋ว', tkmAssign: 'มอบหมายลูกค้า', tkmSplit: 'แยกตั๋ว', tkmMove: 'ย้ายตั๋ว', tkmSync: 'ซิงค์', tkmSoon: 'ยังไม่รองรับฟังก์ชันนี้' });
   var AU = null;
-  var ST = initSettings({ S: S, I18N: I18N, $: $, esc: esc, t: t, toast: toast, save: save, printer: PR, onShop: function () { applyShop(); }, key: LS_KEY + '_settings', staffUI: function (el) { if (AU) AU.renderStaff(el); } });
-  var R = initRepair({ staff: curStaff, audit: audit, S: S, I18N: I18N, $: $, esc: esc, fmt: fmt, money: money, parseNum: parseNum, t: t, byId: byId, save: save, toast: toast,
+  var ST = initSettings({ S: S, I18N: I18N, $: $, esc: esc, t: t, toast: toast, save: save, printer: PR, print: PRN, onShop: function () { applyShop(); }, key: LS_KEY + '_settings', staffUI: function (el) { if (AU) AU.renderStaff(el); } });
+  var R = initRepair({ printInvoice: printInvoice, staff: curStaff, audit: audit, S: S, I18N: I18N, $: $, esc: esc, fmt: fmt, money: money, parseNum: parseNum, t: t, byId: byId, save: save, toast: toast,
     ymd: ymd, hm: hm, dmy: dmy, p2: p2, setTab: setTab, render: render, closeModal: closeVoucher, catLabel: catLabel });
 
   AU = initAuth({ S: S, I18N: I18N, $: $, esc: esc, t: t, money: money, fmt: fmt, parseNum: parseNum, toast: toast, hm: hm, dmy: dmy, key: LS_KEY + '_auth', setTab: setTab, render: render, db: DB });
