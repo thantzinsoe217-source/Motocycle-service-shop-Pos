@@ -6,7 +6,7 @@ const GOOGLE_ON = import.meta.env.VITE_GOOGLE_LOGIN === '1';
 const TXT = {
   my: { tabShift: 'အံဆွဲစာရင်း', shLogout: 'ထွက်မည်', aSetupTitle: 'ပိုင်ရှင် အကောင့် ဖန်တီးပါ', aName: 'အမည်', aPin: 'PIN (ဂဏန်း ၄ လုံး)', aPin2: 'PIN ထပ်ရိုက်ပါ', aCreate: 'ဖန်တီးမည်',
     aPick: 'ဝင်မည့်သူ ရွေးပါ', aEnterPin: 'PIN ရိုက်ပါ', aWrong: 'PIN မှားနေပါတယ်', aBack: '← နောက်သို့', aMismatch: 'PIN နှစ်ခု မတူပါ', aPin4: 'PIN က ဂဏန်း ၄ လုံး ဖြစ်ရမယ်', aNeedName: 'အမည် ရိုက်ပါ',
-    aOwner: 'ပိုင်ရှင်', aStaff: 'ဝန်ထမ်း', shOpenTitle: 'အံဆွဲစာရင်း စတင်ပါ', shStartCash: 'စတင်ငွေ ฿ (ဆိုင်ထဲက ငွေ)', shStart: 'အံဆွဲစာရင်း စတင်မည်', shCur: 'လက်ရှိ အံဆွဲစာရင်း', shSince: 'စတင်ချိန်',
+    aOwner: 'ပိုင်ရှင်', aStaff: 'ဝန်ထမ်း', shOpenTitle: 'အံဆွဲစာရင်း စတင်ပါ', shStartCash: 'စတင်ငွေ ฿ (ဆိုင်ထဲက ငွေ)', shStart: 'အံဆွဲစာရင်း စတင်မည်', shCur: 'လက်ရှိ အံဆွဲစာရင်း', shSince: 'စတင်ချိန်', shOpenedBy: 'ဖွင့်ထားသူ', lockStaff: 'ဝန်ထမ်းမုဒ်သို့ ပြောင်း', gForgot: 'password မေ့နေလား?', gFTitle: 'password မေ့နေရင်', gSendCode: 'email ကို code ပို့မည်', gCodeSent: 'email ပို့ပြီး — email (spam ထဲလည်း) ထဲက "Reset password" link ကို ဒီ browser မှာပဲ နှိပ်ပါ။ (code ပါလာရင် အောက်မှာ ရိုက်ပါ)', gCode: 'email ထဲက code', gNewPw: 'password အသစ်', gChangePw: 'password အသစ် ပြောင်းမည်', gBackSignin: 'ဝင်ရန်စာမျက်နှာသို့ ပြန်မည်', gBadCode: 'code မှန်မှန် ရိုက်ပါ', gPwChanged: 'password ပြောင်းပြီး', ownBack: 'ပိုင်ရှင်အဖြစ် ပြန်ဝင်', ownPw: 'ပိုင်ရှင် password', ownGo: 'ဝင်မည်', ownWrong: 'password မှားနေတယ် (သို့) အင်တာနက်မရှိဘူး', noStaffYet: 'ဝန်ထမ်း မရှိသေးဘူး — ပိုင်ရှင်အဖြစ်ဝင်ပြီး Settings မှာ ထည့်ပါ',
     shCashSales: 'ငွေသား ရောင်းရငွေ', shCashRepair: 'ငွေသား ပြင်ဆင်ရေး', shExpected: 'ရှိရမယ့် ငွေ', shCounted: 'ရေတွက်ကြည့်တဲ့ ငွေ ฿', shDiff: 'ကွာခြားငွေ', shClose: 'အံဆွဲစာရင်း ပိတ်မည်',
     shNote: 'မှတ်ချက်', shHist: 'အံဆွဲစာရင်း မှတ်တမ်း', shNoHist: 'မှတ်တမ်း မရှိသေးပါ', shOpen: 'ဖွင့်ထား', shSigned: 'ဝင်ထားသူ', shClosed: 'အံဆွဲစာရင်း ပိတ်ပြီး', shStartCash0: 'စတင်ငွေ',
     alTitle: 'ပြင်/ဖျက်/ပြန်အမ်း မှတ်တမ်း', alvoid: 'ပယ်ဖျက်', aledit: 'ပြင်', alrefund: 'ပြန်အမ်း', alshift_open: 'အံဆွဲ ဖွင့်', alshift_close: 'အံဆွဲ ပိတ်', alNone: 'မှတ်တမ်း မရှိသေးဘူး', alsale: 'အရောင်း', alpurchase: 'အဝယ်', alrepair: 'ပြင်ဆင်ရေး', alshift: 'အံဆွဲ',
@@ -20,7 +20,7 @@ const TXT = {
     sfBadRole: 'ရာထူး ရွေးပါ', sfNet: 'ချိတ်ဆက်မရပါ — ပြန်ကြိုးစားပါ', sfRetry: 'ပြန်ကြိုးစားမည်', sfLoading: 'ခဏစောင့်ပါ…', sfStore: 'ဆိုင်' },
   th: { tabShift: 'กะ', shLogout: 'ออกจากระบบ', aSetupTitle: 'สร้างบัญชีเจ้าของร้าน', aName: 'ชื่อ', aPin: 'PIN (ตัวเลข 4 หลัก)', aPin2: 'ใส่ PIN อีกครั้ง', aCreate: 'สร้าง',
     aPick: 'เลือกผู้ใช้', aEnterPin: 'ใส่ PIN', aWrong: 'PIN ไม่ถูกต้อง', aBack: '← ย้อนกลับ', aMismatch: 'PIN ทั้งสองไม่ตรงกัน', aPin4: 'PIN ต้องเป็นตัวเลข 4 หลัก', aNeedName: 'ใส่ชื่อ',
-    aOwner: 'เจ้าของ', aStaff: 'พนักงาน', shOpenTitle: 'เริ่มกะ', shStartCash: 'เงินเริ่มต้น ฿ (เงินในลิ้นชัก)', shStart: 'เริ่มกะ', shCur: 'กะปัจจุบัน', shSince: 'เริ่มเมื่อ',
+    aOwner: 'เจ้าของ', aStaff: 'พนักงาน', shOpenTitle: 'เริ่มกะ', shStartCash: 'เงินเริ่มต้น ฿ (เงินในลิ้นชัก)', shStart: 'เริ่มกะ', shCur: 'กะปัจจุบัน', shSince: 'เริ่มเมื่อ', shOpenedBy: 'เปิดโดย', lockStaff: 'เปลี่ยนเป็นโหมดพนักงาน', gForgot: 'ลืมรหัสผ่าน?', gFTitle: 'ลืมรหัสผ่าน', gSendCode: 'ส่งรหัสไปที่อีเมล', gCodeSent: 'ส่งอีเมลแล้ว — กดลิงก์ "Reset password" ในอีเมล (ดูในสแปมด้วย) ด้วยเบราว์เซอร์นี้ (ถ้ามีรหัส ให้กรอกด้านล่าง)', gCode: 'รหัสจากอีเมล', gNewPw: 'รหัสผ่านใหม่', gChangePw: 'เปลี่ยนรหัสผ่านใหม่', gBackSignin: 'กลับไปหน้าเข้าสู่ระบบ', gBadCode: 'กรอกรหัสให้ถูกต้อง', gPwChanged: 'เปลี่ยนรหัสผ่านแล้ว', ownBack: 'กลับเข้าเป็นเจ้าของ', ownPw: 'รหัสผ่านเจ้าของ', ownGo: 'เข้าสู่ระบบ', ownWrong: 'รหัสผ่านผิด หรือไม่มีอินเทอร์เน็ต', noStaffYet: 'ยังไม่มีพนักงาน — เข้าเป็นเจ้าของแล้วเพิ่มใน Settings',
     shCashSales: 'ยอดขายเงินสด', shCashRepair: 'งานซ่อมเงินสด', shExpected: 'เงินที่ควรมี', shCounted: 'เงินที่นับได้ ฿', shDiff: 'ส่วนต่าง', shClose: 'ปิดกะ',
     shNote: 'หมายเหตุ', shHist: 'ประวัติกะ', shNoHist: 'ยังไม่มีประวัติ', shOpen: 'เปิดอยู่', shSigned: 'ผู้ใช้', shClosed: 'ปิดกะแล้ว', shStartCash0: 'เงินเริ่มต้น',
     alTitle: 'ประวัติ แก้ไข/ยกเลิก/คืนเงิน', alvoid: 'ยกเลิก', aledit: 'แก้ไข', alrefund: 'คืนเงิน', alshift_open: 'เปิดลิ้นชัก', alshift_close: 'ปิดลิ้นชัก', alNone: 'ยังไม่มีประวัติ', alsale: 'ขาย', alpurchase: 'ซื้อเข้า', alrepair: 'ซ่อม', alshift: 'ลิ้นชัก',
@@ -42,7 +42,21 @@ export function initAuth(c) {
   Object.assign(I18N.my, TXT.my); Object.assign(I18N.th, TXT.th);
   let D = { users: [], shifts: [], uid: '' };
   try { const d = JSON.parse(localStorage.getItem(key) || 'null'); if (d && Array.isArray(d.users)) D = Object.assign(D, d); } catch (e) { /* ignore */ }
-  const persist = () => { try { localStorage.setItem(key, JSON.stringify(D)); } catch (e) { /* ignore */ } if (db && db.auth) schedShifts(); };
+  const persist = () => { if (window.__wiping) return; try { localStorage.setItem(key, JSON.stringify(D)); } catch (e) { /* ignore */ } if (db && db.auth) schedShifts(); };
+  /* A different Gmail account signed in on this device: drop the previous shop's local copy (sales, purchases, staff, cache...) and reload, so the new account starts clean. */
+  function ownerChanged(uid) {
+    const base = key.replace(/_auth$/, ''), K = base + '_owner';
+    let prev = '';
+    try { prev = localStorage.getItem(K) || ''; if (!prev) { const c = JSON.parse(localStorage.getItem(base + '_cache') || 'null'); prev = (c && c.uid) || ''; } } catch (e) { /* ignore */ }
+    if (prev && prev !== uid) {
+      window.__wiping = true;
+      try { Object.keys(localStorage).filter((k) => k.indexOf(base) === 0).forEach((k) => localStorage.removeItem(k)); localStorage.setItem(K, uid); } catch (e) { /* ignore */ }
+      location.reload();
+      return true;
+    }
+    try { localStorage.setItem(K, uid); } catch (e) { /* ignore */ }
+    return false;
+  }
   /* ---- အံဆွဲ (shift) ကို Supabase ထဲ သိမ်း — စက်ဘယ်ဟာကမဆို ပိုင်ရှင်က အားလုံးကြည့်လို့ရ ---- */
   let shSnap = {}, shTimer = null, shBusy = false;
   const shRow = (x) => ({ id: x.id, uid: x.uid, name: x.name, open_ts: x.open, close_ts: x.close || null, data: x });
@@ -53,7 +67,7 @@ export function initAuth(c) {
     try {
       const up = [], snap = {};
       D.shifts.forEach((x) => { const j = JSON.stringify(x); snap[x.id] = j; if (shSnap[x.id] !== j) up.push(shRow(x)); });
-      if (up.length) await db.upsert('shifts', up, 'id');
+      if (up.length) await db.upsert('shifts', up, 'store_id,id');
       shSnap = snap;
     } catch (e) { console.warn('shifts sync', e); clearTimeout(shTimer); shTimer = setTimeout(pushShifts, 8000); }
     shBusy = false;
@@ -95,7 +109,8 @@ export function initAuth(c) {
   let ownerPin = '';                                // owner PIN kept in memory only (never stored) to authorise staff changes
   const me = () => D.users.find((u) => u.id === D.uid) || null;
   const isOwner = () => !!me() && me().role === 'owner';
-  const myShift = () => { const u = me(); return u ? D.shifts.find((s) => s.uid === u.id && !s.close) || null : null; };
+  /* ONE shared open shift for the whole shop: whoever signs in with a PIN joins it; it stays open until someone closes it. */
+  const myShift = () => (me() ? D.shifts.find((s) => !s.close) || null : null);
   // ခွင့်ပြုချက် ဇယား — ပိုင်ရှင်: အကုန် · မန်နေဂျာ: Settings မှလွဲပြီး အကုန် · ငွေကိုင်/ဝန်ထမ်း: အရောင်း၊ အဝယ်၊ ပြင်ဆင်ရေး၊ အံဆွဲစာရင်း၊ ဘောင်ချာများ (အကုန်မြင်ရ)
   const WORK = ['sales', 'purchase', 'repair', 'receipts', 'shift'];
   const PERMS = { manager: WORK.concat(['products', 'customers', 'reports']), cashier: WORK, staff: WORK };
@@ -112,6 +127,10 @@ export function initAuth(c) {
     ov.className = 'auth';
     document.body.classList.toggle('locked', true); ov.hidden = false; pinBuf = '';
     if (!D.users.length) return cloud ? cloudStage() : stageSetup();
+    if (cloud && D.mode !== 'staff') {           // owner mode (signed in with email+password): straight to back office, no PIN, no shift
+      const ow = D.users.find((x) => x.role === 'owner');
+      if (ow) { if (D.uid !== ow.id) { D.uid = ow.id; persist(); } return unlock(); }
+    }
     if (!me()) return stagePick();
     if (!myShift()) return stageOpen();
     unlock();
@@ -141,14 +160,78 @@ export function initAuth(c) {
       (isUp ? '<label class="fld"><span>' + esc(t('gPassword2')) + '</span><input id="cl-pw2" type="password" autocomplete="new-password"></label>' : '') +
       '<div class="hint warn" id="cl-msg" hidden></div>' +
       '<button type="button" class="btn primary big" id="cl-go">' + esc(t(isUp ? 'gSignup' : 'gSignin')) + '</button>' +
-      '<button type="button" class="btn link" id="cl-sw">' + esc(t(isUp ? 'gHaveAcc' : 'gNoAcc')) + '</button></div>';
+      '<button type="button" class="btn link" id="cl-sw">' + esc(t(isUp ? 'gHaveAcc' : 'gNoAcc')) + '</button>' + (isUp ? '' : '<button type="button" class="btn link" id="cl-fp">' + esc(t('gForgot')) + '</button>') + '</div>';
     if ($('cl-g')) $('cl-g').addEventListener('click', async () => {
       try { await db.auth.signInWithGoogle(); } catch (err) { cloudMsg((err && err.message) || String(err)); }
     });
     $('cl-go').addEventListener('click', cloudSubmit);
+    if ($('cl-fp')) $('cl-fp').addEventListener('click', () => renderForgot(($('cl-email').value || '').trim()));
     $('cl-sw').addEventListener('click', () => { cloudMode = isUp ? 'signin' : 'signup'; renderCloud(); });
     ov.querySelectorAll('input').forEach((inp) => inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); cloudSubmit(); } }));
     $('cl-email').focus();
+  }
+  /* ---------- forgot password: e-mail code -> new password ---------- */
+  let recovering = false;                                         // while true the new session (from the code) must not skip the new-password step
+  function renderForgot(email0) {
+    ov.className = 'auth cloud';
+    ov.innerHTML = '<div class="au-card"><h2>' + esc(t('gFTitle')) + '</h2>' +
+      '<label class="fld"><span>' + esc(t('gEmail')) + '</span><input id="fp-email" type="email" inputmode="email" autocomplete="username" value="' + esc(email0 || '') + '"></label>' +
+      '<div class="hint warn" id="cl-msg" hidden></div><button type="button" class="btn primary big" id="fp-send">' + esc(t('gSendCode')) + '</button>' +
+      '<button type="button" class="btn link" id="fp-have">' + esc(t('gCode')) + '</button><button type="button" class="btn link" id="fp-back">' + esc(t('gBackSignin')) + '</button></div>';
+    $('fp-back').addEventListener('click', () => { cloudMode = 'signin'; renderCloud(); });
+    const next = () => { const e = ($('fp-email').value || '').trim(); if (!/^\S+@\S+\.\S+$/.test(e)) { cloudMsg(t('gBadEmail')); return false; } renderForgotCode(e, ''); return true; };
+    $('fp-have').addEventListener('click', next);
+    $('fp-send').addEventListener('click', async () => {
+      const e = ($('fp-email').value || '').trim(); if (!/^\S+@\S+\.\S+$/.test(e)) { cloudMsg(t('gBadEmail')); return; }
+      const b = $('fp-send'); b.disabled = true; cloudMsg('');
+      try { await db.auth.sendReset(e); renderForgotCode(e, t('gCodeSent')); }
+      catch (err) { cloudMsg((err && err.message) || String(err)); b.disabled = false; }
+    });
+    $('fp-email').focus();
+  }
+  function renderNewPassword() {
+    ov.hidden = false; document.body.classList.toggle('locked', true); ov.className = 'auth cloud';
+    ov.innerHTML = '<div class="au-card"><h2>' + esc(t('gNewPw')) + '</h2>' +
+      '<label class="fld"><span>' + esc(t('gNewPw')) + '</span><input id="np-pw" type="password" autocomplete="new-password"></label>' +
+      '<label class="fld"><span>' + esc(t('gPassword2')) + '</span><input id="np-pw2" type="password" autocomplete="new-password"></label>' +
+      '<div class="hint warn" id="cl-msg" hidden></div><button type="button" class="btn primary big" id="np-go">' + esc(t('gChangePw')) + '</button></div>';
+    const go = async () => {
+      const pw = $('np-pw').value || '';
+      if (pw.length < 6) { cloudMsg(t('gShortPw')); return; }
+      if (pw !== ($('np-pw2').value || '')) { cloudMsg(t('gMismatch')); return; }
+      const b = $('np-go'); b.disabled = true; cloudMsg('');
+      try { await db.auth.setPassword(pw); recovering = false; atCloudGate = false; D.uid = ''; ownerPin = ''; D.mode = 'owner'; persist(); toast(t('gPwChanged')); cloudStage(); }
+      catch (err) { cloudMsg((err && err.message) || String(err)); b.disabled = false; }
+    };
+    $('np-go').addEventListener('click', go);
+    ov.querySelectorAll('input').forEach((inp) => inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); go(); } }));
+    $('np-pw').focus();
+  }
+  function renderForgotCode(email, note) {
+    ov.className = 'auth cloud';
+    ov.innerHTML = '<div class="au-card"><h2>' + esc(t('gFTitle')) + '</h2><p class="hint" style="text-align:center">' + esc(email) + (note ? '<br>' + esc(note) : '') + '</p>' +
+      '<label class="fld"><span>' + esc(t('gCode')) + '</span><input id="fp-code" inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label>' +
+      '<label class="fld"><span>' + esc(t('gNewPw')) + '</span><input id="fp-pw" type="password" autocomplete="new-password"></label>' +
+      '<label class="fld"><span>' + esc(t('gPassword2')) + '</span><input id="fp-pw2" type="password" autocomplete="new-password"></label>' +
+      '<div class="hint warn" id="cl-msg" hidden></div><button type="button" class="btn primary big" id="fp-go">' + esc(t('gChangePw')) + '</button>' +
+      '<button type="button" class="btn link" id="fp-resend">' + esc(t('gSendCode')) + '</button><button type="button" class="btn link" id="fp-back">' + esc(t('gBackSignin')) + '</button></div>';
+    $('fp-back').addEventListener('click', () => { cloudMode = 'signin'; renderCloud(); });
+    $('fp-resend').addEventListener('click', async () => { cloudMsg(''); try { await db.auth.sendReset(email); cloudMsg(t('gCodeSent')); } catch (err) { cloudMsg((err && err.message) || String(err)); } });
+    const go = async () => {
+      const code = ($('fp-code').value || '').replace(/\s/g, ''), pw = $('fp-pw').value || '';
+      if (!/^\d{6,8}$/.test(code)) { cloudMsg(t('gBadCode')); return; }
+      if (pw.length < 6) { cloudMsg(t('gShortPw')); return; }
+      if (pw !== ($('fp-pw2').value || '')) { cloudMsg(t('gMismatch')); return; }
+      const b = $('fp-go'); b.disabled = true; cloudMsg(''); recovering = true;
+      try {
+        await db.auth.verifyReset(email, code);
+        await db.auth.setPassword(pw);
+        recovering = false; atCloudGate = false; D.uid = ''; ownerPin = ''; D.mode = 'owner'; persist(); toast(t('gPwChanged')); cloudStage();
+      } catch (err) { recovering = false; cloudMsg((err && err.message) || String(err)); b.disabled = false; }
+    };
+    $('fp-go').addEventListener('click', go);
+    ov.querySelectorAll('input').forEach((inp) => inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); go(); } }));
+    $('fp-code').focus();
   }
   async function cloudSubmit() {
     const email = ($('cl-email').value || '').trim(), pw = $('cl-pw').value || '';
@@ -174,12 +257,17 @@ export function initAuth(c) {
     document.body.classList.toggle('locked', true); ov.hidden = false; ov.className = 'auth';
     if (!db || !db.auth) { stage(); return; }   // demo mode (no .env): no cloud gate
     // registered up front (not only on first login) so a later sign-out always re-locks to this gate
-    db.auth.onChange((sess) => {
-      if (sess && atCloudGate) { atCloudGate = false; D.uid = ''; ownerPin = ''; persist(); cloudStage(); }
+    db.auth.onChange((sess, evt) => {
+      if (sess && sess.user && ownerChanged(sess.user.id)) return;
+      if (evt === 'PASSWORD_RECOVERY') { recovering = true; atCloudGate = true; renderNewPassword(); return; }   // came back from the e-mail link
+      if (recovering) return;
+      if (sess && atCloudGate) { atCloudGate = false; D.uid = ''; ownerPin = ''; D.mode = 'owner'; persist(); cloudStage(); }
       else if (!sess && !atCloudGate && navigator.onLine !== false) { D.uid = ''; D.linked = false; D.lp = {}; D.users = []; ownerPin = ''; CL.store = null; persist(); showCloudGate('signin'); }
     });
     let session = null;
     try { session = await db.auth.getSession(); } catch (e) { /* ignore, fall through to login */ }
+    if (session && session.user && ownerChanged(session.user.id)) return;
+    if (recovering) return;
     if (session) { D.uid = ''; persist(); cloudStage(); return; }      // app opened on a linked device -> straight to the PIN screen
     if (D.linked && D.users.length && navigator.onLine === false) { D.uid = ''; persist(); stage(); return; }   // offline: PIN screen from the saved staff list
     showCloudGate('signin');
@@ -214,20 +302,19 @@ export function initAuth(c) {
     ov.className = 'auth';
     ov.innerHTML = head(t('sStoreTitle')) + '<label class="fld"><span>' + esc(t('sStoreName')) + '</span><input id="au-store" autocomplete="off"></label>' +
       '<label class="fld"><span>' + esc(t('sOwnerName')) + '</span><input id="au-n" autocomplete="off"></label>' +
-      '<label class="fld"><span>' + esc(t('sOwnerPin')) + '</span><input id="au-p1" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>' +
-      '<label class="fld"><span>' + esc(t('aPin2')) + '</span><input id="au-p2" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>' +
       '<div class="hint warn" id="au-msg" hidden></div><button type="button" class="btn primary big" id="au-go">' + esc(t('aCreate')) + '</button>' +
       '<button type="button" class="btn link" id="cl-out2">' + esc(t('gSignOut')) + '</button></div>';
     $('cl-out2').addEventListener('click', cloudSignOut);
     $('au-go').addEventListener('click', async () => {
-      const sn = $('au-store').value.trim(), n = $('au-n').value.trim(), p1 = $('au-p1').value, p2 = $('au-p2').value, m = $('au-msg'), b = $('au-go');
-      const bad = !sn ? t('sStoreName') : !n ? t('aNeedName') : !/^\d{4}$/.test(p1) ? t('aPin4') : p1 !== p2 ? t('aMismatch') : '';
+      const sn = $('au-store').value.trim(), n = $('au-n').value.trim(), m = $('au-msg'), b = $('au-go');
+      const p1 = String(1000 + Math.floor(Math.random() * 9000));   // owner has no PIN any more: a random one is stored and never used
+      const bad = !sn ? t('sStoreName') : !n ? t('aNeedName') : '';
       if (bad) { m.textContent = bad; m.hidden = false; return; }
       b.disabled = true;
       try {
         const r = await db.rpc('setup_store', { p_store_name: sn, p_owner_name: n, p_pin: p1 });
         if (!r || !r.ok) { m.textContent = (r && r.reason) || t('sfNet'); m.hidden = false; b.disabled = false; return; }
-        D.uid = r.owner_id; ownerPin = p1; persist();       // owner is signed in right after setup
+        D.uid = r.owner_id; D.mode = 'owner'; persist();       // owner goes straight to the back office
         cloudStage();
       } catch (err) { m.textContent = t('sfNet'); m.hidden = false; b.disabled = false; }
     });
@@ -236,6 +323,7 @@ export function initAuth(c) {
   function applyRole() {
     document.querySelectorAll('#nav [data-tab]').forEach((el) => { el.hidden = !can(el.dataset.tab); });   // မခွင့်ပြုတဲ့ menu ကို ဖျောက်
     const xs = $('nav-xsub'); if (xs && !can('reports')) xs.hidden = true;
+    document.querySelectorAll('[data-logout] span').forEach((sp) => { const k = cloud && D.mode !== 'staff' ? 'lockStaff' : 'shLogout'; sp.dataset.t = k; sp.textContent = t(k); });
   }
   function head(title) { return '<div class="au-card"><h2>' + esc(title) + '</h2>'; }
 
@@ -253,8 +341,22 @@ export function initAuth(c) {
     });
     $('au-n').focus();
   }
+  function stageOwnerBack() {
+    ov.innerHTML = head(t('ownBack')) + '<label class="fld"><span>' + esc(t('ownPw')) + '</span><input id="ow-pw" type="password" autocomplete="current-password"></label>' +
+      '<div class="hint warn" id="au-msg" hidden></div><button type="button" class="btn primary big" id="ow-go">' + esc(t('ownGo')) + '</button>' +
+      '<button type="button" class="btn link" id="ow-x">' + esc(t('aBack')) + '</button><button type="button" class="btn link" id="ow-out">' + esc(t('gSignOut')) + '</button></div>';
+    const go = async () => {
+      const m = $('au-msg'), b = $('ow-go'); b.disabled = true;
+      try { await db.auth.reauth($('ow-pw').value); D.mode = 'owner'; D.uid = ''; persist(); stage(); }
+      catch (err) { m.textContent = t('ownWrong'); m.hidden = false; b.disabled = false; $('ow-pw').select(); }
+    };
+    $('ow-go').addEventListener('click', go); $('ow-pw').addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+    $('ow-x').addEventListener('click', stagePick); $('ow-out').addEventListener('click', cloudSignOut); $('ow-pw').focus();
+  }
   function stagePick() {
-    ov.innerHTML = head(t('aPick')) + '<div class="au-users">' + D.users.map((u) => '<button type="button" data-u="' + esc(u.id) + '"><i>' + initial(u.name) + '</i><b>' + esc(u.name) + '</b><small>' + esc(roleLbl(u)) + '</small></button>').join('') + '</div></div>';
+    const list = cloud ? D.users.filter((x) => x.role !== 'owner') : D.users;
+    ov.innerHTML = head(t('aPick')) + (list.length ? '' : '<p class="hint" style="text-align:center">' + esc(t('noStaffYet')) + '</p>') + '<div class="au-users">' + list.map((u) => '<button type="button" data-u="' + esc(u.id) + '"><i>' + initial(u.name) + '</i><b>' + esc(u.name) + '</b><small>' + esc(roleLbl(u)) + '</small></button>').join('') + '</div>' + (cloud ? '<button type="button" class="btn link" id="au-own">' + esc(t('ownBack')) + '</button>' : '') + '</div>';
+    if ($('au-own')) $('au-own').addEventListener('click', stageOwnerBack);
     ov.querySelectorAll('[data-u]').forEach((b) => b.addEventListener('click', () => { pickUser = D.users.find((u) => u.id === b.dataset.u); stagePin(); }));
   }
   function dots() { return '<div class="au-dots">' + [0, 1, 2, 3].map((i) => '<span class="' + (i < pinBuf.length ? 'on' : '') + '"></span>').join('') + '</div>'; }
@@ -305,12 +407,13 @@ export function initAuth(c) {
       '<label class="fld"><span>' + esc(t('shStartCash')) + '</span><input id="au-cash" class="num" inputmode="decimal" autocomplete="off"></label>' +
       '<button type="button" class="btn primary big" id="au-go">' + esc(t('shStart')) + '</button><button type="button" class="btn link" id="au-out">' + esc(t('shLogout')) + '</button></div>';
     $('au-go').addEventListener('click', () => {
+      if (myShift()) { stage(); return; }   // someone opened it meanwhile — just join it
       const r = parseNum($('au-cash').value); if (r.err) return;
       D.shifts.unshift({ id: 's' + Date.now(), uid: u.id, name: u.name, open: Date.now(), openCash: r.v || 0, close: null }); audit('shift_open', 'shift', '', { cash: r.v || 0 }); persist(); stage();
     });
     $('au-out').addEventListener('click', logout); $('au-cash').focus();
   }
-  function logout() { D.uid = ''; ownerPin = ''; persist(); stage(); }
+  function logout() { D.uid = ''; ownerPin = ''; if (cloud) D.mode = 'staff'; persist(); stage(); }   // cloud: lock this device to staff PIN mode
 
   /* ---------- အံဆွဲစာရင်း screen (app ထဲ) ---------- */
   function cashIn(sh) {
@@ -336,7 +439,7 @@ export function initAuth(c) {
     let h = '<div class="card sp-form"><h2>' + esc(t('shCur')) + '</h2><p class="hint">' + esc(t('shSigned')) + ': <b>' + esc(u.name) + '</b> · ' + esc(t(u.role === 'owner' ? 'aOwner' : 'aStaff')) + '</p>';
     if (sh) {
       const ci = cashIn(sh), exp = r2(sh.openCash + ci.s + ci.r);
-      h += '<div class="sh-rows"><div><span>' + esc(t('shSince')) + '</span><b>' + esc(dmy(sh.open) + ' ' + hm(sh.open)) + '</b></div>' +
+      h += '<div class="sh-rows"><div><span>' + esc(t('shOpenedBy')) + '</span><b>' + esc(sh.name) + '</b></div><div><span>' + esc(t('shSince')) + '</span><b>' + esc(dmy(sh.open) + ' ' + hm(sh.open)) + '</b></div>' +
         '<div><span>' + esc(t('shStartCash0')) + '</span><b>' + esc(money(sh.openCash)) + '</b></div>' +
         '<div><span>' + esc(t('shCashSales')) + '</span><b>' + esc(money(ci.s)) + '</b></div>' +
         '<div><span>' + esc(t('shCashRepair')) + '</span><b>' + esc(money(ci.r)) + '</b></div>' +
@@ -347,7 +450,7 @@ export function initAuth(c) {
         '<div class="sp-btns"><span class="sp"></span><button type="button" class="btn primary" id="sh-close">' + esc(t('shClose')) + '</button></div>';
     }
     h += '</div><section class="card"><div class="listhead"><b>' + esc(t('shHist')) + '</b></div>';
-    const list = D.shifts.filter((x) => isOwner() || x.uid === u.id).slice(0, 30);
+    const list = D.shifts.filter((x) => isOwner() || x.uid === u.id || !x.close).slice(0, 30);
     h += list.length ? list.map((x) => {
       const ci = cashIn(x), exp = r2(x.openCash + ci.s + ci.r);
       return '<div class="sh-h"><div><b>' + esc(x.name) + '</b><small>' + esc(dmy(x.open) + ' ' + hm(x.open) + ' → ' + (x.close ? hm(x.close) : t('shOpen'))) + '</small></div>' +
@@ -390,17 +493,14 @@ export function initAuth(c) {
     el.innerHTML = '<div class="qa-bar"><button type="button" class="btn link" id="sf-back">' + esc(t('aBack')) + '</button></div><form class="card sp-form" id="sf-form" autocomplete="off"><h2>' + esc(t(u ? 'sfEdit' : 'sfAdd')) + '</h2>' +
       '<label class="fld"><span>' + esc(t('aName')) + '</span><input id="sf-n" value="' + esc(u ? u.name : '') + '"></label>' +
       (isOwn ? '' : '<label class="fld"><span>' + esc(t('aRole')) + '</span><select id="sf-r"><option value="cashier"' + (u && u.crole === 'cashier' ? ' selected' : '') + '>' + esc(t('rCashier')) + '</option><option value="manager"' + (u && u.crole === 'manager' ? ' selected' : '') + '>' + esc(t('rManager')) + '</option></select></label>') +
-      '<label class="fld"><span>PIN (4)</span><input id="sf-p" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></label>' +
-      (u ? '<p class="hint">' + esc(t('sfPinKeep')) + '</p>' : '') +
-      (ownerPin ? '' : '<label class="fld"><span>' + esc(t('sfOwnerPin')) + '</span><input id="sf-op" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>') +
+      (isOwn ? '' : '<label class="fld"><span>PIN (4)</span><input id="sf-p" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></label>') +
+      (u && !isOwn ? '<p class="hint">' + esc(t('sfPinKeep')) + '</p>' : '') +
       '<div class="hint warn" id="sf-msg" hidden></div>' +
       '<div class="sp-btns">' + (u && !isOwn ? '<button type="button" class="btn qa-del" id="sf-del">' + esc(t('sfDel')) + '</button>' : '') + '<span class="sp"></span><button type="submit" class="btn primary" id="sf-save">' + esc(t('sfSave')) + '</button></div></form>';
     const msg = (x) => { const m = $('sf-msg'); m.textContent = x; m.hidden = !x; };
-    const opin = () => ownerPin || ($('sf-op') ? $('sf-op').value : '');
     async function call(fn, args, after) {
-      if (!/^\d{4}$/.test(opin())) { msg(t('aPin4')); return; }
       try {
-        const r = await db.rpc(fn, Object.assign({ p_owner_pin: opin() }, args));
+        const r = await db.rpc(fn, Object.assign({ p_owner_pin: '' }, args));   // owner is already signed in: no owner PIN
         if (!r || !r.ok) { msg(t(RSN[r && r.reason] || 'sfNet')); return; }
         if (after) after(); await refreshStaff(); toast(t('sfSaved')); renderStaffCloud(el);
       } catch (err) { msg(t('sfNet')); }
@@ -412,10 +512,10 @@ export function initAuth(c) {
     });
     $('sf-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const n = $('sf-n').value.trim(), p = $('sf-p').value, role = $('sf-r') ? $('sf-r').value : 'owner';
+      const n = $('sf-n').value.trim(), p = $('sf-p') ? $('sf-p').value : '', role = $('sf-r') ? $('sf-r').value : 'owner';
       if (!n) { msg(t('aNeedName')); return; }
       if ((!u || p) && !/^\d{4}$/.test(p)) { msg(t('aPin4')); return; }
-      if (u) call('update_staff', { p_id: u.id, p_name: n, p_role: role, p_new_pin: p }, () => { if (isOwn && p) ownerPin = p; });   // owner changed own PIN -> keep memory copy in sync
+      if (u) call('update_staff', { p_id: u.id, p_name: n, p_role: role, p_new_pin: p }, null);
       else call('add_staff', { p_name: n, p_role: role, p_pin: p });
     });
   }

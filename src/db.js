@@ -28,9 +28,29 @@ export function makeDb() {
         if (error) throw error;
         return data;
       },
+      // owner comes back from staff mode: re-check the account password (no PIN for the owner)
+      async reauth(password) {
+        const { data: u, error: e1 } = await sb.auth.getUser();
+        if (e1 || !u || !u.user || !u.user.email) throw new Error('no_email');
+        const { error } = await sb.auth.signInWithPassword({ email: u.user.email, password });
+        if (error) throw error;
+      },
+      // forgot password: e-mail a code (put {{ .Token }} in the Supabase "Reset Password" e-mail template), then set a new password
+      async sendReset(email) {
+        const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+        if (error) throw error;
+      },
+      async verifyReset(email, token) {
+        const { error } = await sb.auth.verifyOtp({ email, token, type: 'recovery' });
+        if (error) throw error;
+      },
+      async setPassword(password) {
+        const { error } = await sb.auth.updateUser({ password });
+        if (error) throw error;
+      },
       async signOut() { await sb.auth.signOut(); },
       async getSession() { const { data } = await sb.auth.getSession(); return data.session; },
-      onChange(cb) { sb.auth.onAuthStateChange((_evt, session) => cb(session)); },
+      onChange(cb) { sb.auth.onAuthStateChange((evt, session) => cb(session, evt)); },
     },
     // Tier 2 — PIN system: every PIN check / staff change is a PostgreSQL function (supabase/auth.sql)
     async rpc(fn, args) {

@@ -12,6 +12,7 @@ const MODELS = ['Click 125i', 'Wave 110i', 'Scoopy i', 'PCX 160', 'Zoomer-X', 'F
 const TXT = {
   my: {
     tabRepair: 'ပြင်ဆင်ရေး', rRepair: 'ပြင်ဆင်ရေး ဘောင်ချာ', rpTitle: 'ပြင်ဆင်ရေး ဘောင်ချာ သွင်း',
+    rpTabItems: 'ပစ္စည်း', rpTabInfo: 'ဆိုင်ကယ်/ဖောက်သည်', rpTabBill: 'ဘောင်ချာ', rpSearchPhM: 'ပစ္စည်းအမည်/ကုဒ် ရှာပါ…', rpPopular: 'အသုံးများသော ပစ္စည်း',
     rpCust: 'ဖောက်သည်', rpPhone: 'ဖုန်း', rpPlate: 'ကားနံပါတ်', rpModel: 'ဆိုင်ကယ်မော်ဒယ်',
     rpKind: 'အလုပ်အမျိုးအစား', rpKindOverhaul: 'အင်ဂျင်ကိုင်', rpKindService: 'ပုံမှန်ပြင်', rpKindParts: 'ပစ္စည်းလဲရုံ',
     rpWarr: 'အာမခံ', rpWarr0: 'မရှိ', rpWarr6: '၆ လ', rpWarr12: '၁ နှစ်', rpOdo: 'မိုင်/ကီလို', rpWho: 'ပြင်သူ', rpDate: 'ရက်စွဲ', rpAddr: 'လိပ်စာ', rpOutBtn: '＋ အပြင်က ဝယ်', rpOutName: 'ပစ္စည်းအမည် ရိုက်ပါ…', rpAdd: 'ထည့်', rpOpt: 'လျှော့ဈေး / ကြိုထည့်ငွေ / ငွေလက်ခံ ▾', rpPickWarr: 'အာမခံ ရှိမရှိ ရွေးပါ',
@@ -32,6 +33,7 @@ const TXT = {
   },
   th: {
     tabRepair: 'งานซ่อม', rRepair: 'ใบเสร็จงานซ่อม', rpTitle: 'บันทึกงานซ่อม',
+    rpTabItems: 'อะไหล่', rpTabInfo: 'รถ/ลูกค้า', rpTabBill: 'ใบเสร็จ', rpSearchPhM: 'ค้นหาชื่อ/รหัสอะไหล่…', rpPopular: 'อะไหล่ที่ใช้บ่อย',
     rpCust: 'ชื่อลูกค้า', rpPhone: 'โทรศัพท์', rpPlate: 'ทะเบียนรถ', rpModel: 'รุ่นรถ',
     rpKind: 'ประเภทงาน', rpKindOverhaul: 'ยกเครื่อง', rpKindService: 'ซ่อมทั่วไป', rpKindParts: 'เปลี่ยนอะไหล่',
     rpWarr: 'การรับประกัน', rpWarr0: 'ไม่มี', rpWarr6: '6 เดือน', rpWarr12: '1 ปี', rpOdo: 'เลขไมล์', rpWho: 'ช่างผู้ทำ', rpDate: 'วันที่', rpAddr: 'ที่อยู่', rpOutBtn: '＋ ซื้อนอกร้าน', rpOutName: 'พิมพ์ชื่ออะไหล่…', rpAdd: 'เพิ่ม', rpOpt: 'ส่วนลด / มัดจำ / รับเงิน ▾', rpPickWarr: 'เลือกการรับประกัน',
@@ -83,6 +85,34 @@ export function initRepair(c) {
     kbtn: $('rp-kbtn'), ksum: $('rp-ksum'), kmenu: $('rp-kmenu'), k1: $('rp-k1'), k2: $('rp-k2'),
     models: $('rp-modellist'), last: $('rp-last'), print: $('rv-print'),
   };
+
+  /* ---------- ဖုန်း (< 768px) သီးသန့်: tab ၃ ခု + အောက်ခြေ sticky bar ---------- */
+  // desktop (>= 768px) မှာ ဒီအပိုင်းက ဘာမှ မလုပ်ဘူး (CSS ကလည်း tab/bar ကို ဖျောက်ထား)
+  const MQ = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+  const isMob = () => !!(MQ && MQ.matches);
+  const VW = $('view-repair'), SB = { amt: $('rp-sb-amt'), go: $('rp-sb-go') };
+  let rpTab = 'items';
+  function syncBar() {
+    SB.amt.textContent = E.total.textContent;
+    SB.go.textContent = E.done.textContent;
+    SB.go.disabled = rpTab === 'bill' ? E.done.disabled : false;     // ဘောင်ချာ tab မှာပဲ ငွေရှင်းလို့ရ၊ တခြား tab မှာ ဘောင်ချာ tab ကို ခေါ်သွား
+  }
+  function setRpTab(n, keepScroll) {
+    rpTab = n; VW.dataset.rpTab = n;
+    Array.prototype.forEach.call($('rp-tabs').querySelectorAll('[data-rpt]'), (b) => { const on = b.dataset.rpt === n; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+    syncBar();
+    if (!keepScroll && isMob()) window.scrollTo(0, 0);
+  }
+  function syncPh() { E.q.placeholder = t(isMob() ? 'rpSearchPhM' : 'rpSearchPh'); }
+  // အသုံးများတဲ့ ပစ္စည်း = ပြီးခဲ့တဲ့ ဘောင်ချာတွေမှာ အကြိမ်များစွာ ပါခဲ့တာ၊ မလောက်ရင် စာရင်းထဲက ပစ္စည်းတွေနဲ့ ဖြည့်
+  function popular() {
+    const cnt = {};
+    S.repairs.forEach((r) => { if (!r.void) r.lines.forEach((l) => { if (l.pid) cnt[l.pid] = (cnt[l.pid] || 0) + 1; }); });
+    const out = [];
+    Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).forEach((id) => { const p = byId(id); if (p && out.length < 8) out.push(p); });
+    if (out.length < 8) S.products.slice().sort((a, b) => a.n.localeCompare(b.n)).forEach((p) => { if (out.length < 8 && out.indexOf(p) < 0) out.push(p); });
+    return out;
+  }
 
   /* ---------- totals ---------- */
   const subTotal = () => r2(D.lines.reduce((a, l) => a + lineAmt(l), 0) + (D.labor || 0));
@@ -190,14 +220,22 @@ export function initRepair(c) {
     rows.sort((a, b) => rank(a) - rank(b) || a.n.localeCompare(b.n));
     return rows;
   }
+  function resBtn(p) {
+    return '<button type="button" data-id="' + esc(p.id) + '"><span class="pr-n">' + esc(p.n) + '</span><span class="pr-c">' +
+      esc(p.d || '') + (p.p != null ? ' · ' + esc(money(p.p)) : '') + (p.t && !p.v && p.s != null ? ' · ' + esc(fmt(p.s)) : '') + '</span></button>';
+  }
   function renderRes() {
     const qs = E.q.value.trim();
-    if (!qs) { E.res.hidden = true; E.res.innerHTML = ''; return; }
-    const rows = match(qs).slice(0, 8);
+    if (!qs) {
+      if (isMob() && document.activeElement === E.q) {        // ဖုန်း: search ကို နှိပ်တာနဲ့ အသုံးများတဲ့ ပစ္စည်း တန်းပေါ်
+        const pop = popular();
+        if (pop.length) { E.res.innerHTML = '<div class="pres-h">' + esc(t('rpPopular')) + '</div>' + pop.map(resBtn).join(''); E.res.hidden = false; return; }
+      }
+      E.res.hidden = true; E.res.innerHTML = ''; return;
+    }
+    const rows = match(qs).slice(0, isMob() ? 12 : 8);
     if (!rows.length) { E.res.hidden = true; return; }
-    E.res.innerHTML = rows.map((p) =>
-      '<button type="button" data-id="' + esc(p.id) + '"><span class="pr-n">' + esc(p.n) + '</span><span class="pr-c">' +
-      esc(p.d || '') + (p.p != null ? ' · ' + esc(money(p.p)) : '') + (p.t && !p.v && p.s != null ? ' · ' + esc(fmt(p.s)) : '') + '</span></button>').join('');
+    E.res.innerHTML = rows.map(resBtn).join('');
     E.res.hidden = false;
   }
 
@@ -230,6 +268,7 @@ export function initRepair(c) {
   function resetDone() { E.done.dataset.armed = ''; E.done.textContent = t('rpDone'); }
   function updateTotals() {
     const sub = subTotal(), tot = grand(), miss = missing(), empty = !D.lines.length && !(D.labor > 0), over = (D.disc || 0) > sub;
+    const bn = $('rpt-n'); if (bn) { const n = D.lines.length + (D.labor > 0 ? 1 : 0); bn.textContent = n ? String(n) : ''; }
     E.sub.textContent = money(sub); E.subRow.hidden = !(D.disc > 0);
     E.total.textContent = money(tot);
     const paid = (D.dep || 0) + (D.rcv || 0);
@@ -258,8 +297,16 @@ export function initRepair(c) {
     let idx = D.lines.findIndex((l) => l.pid === p.id);
     if (idx >= 0) D.lines[idx].q = r2(D.lines[idx].q + 1);
     else { D.lines.push({ pid: p.id, n: p.n, p: p.p, q: 1, k: p.k == null ? null : p.k, type: p.v ? 'labor' : 'part' }); idx = D.lines.length - 1; }
-    E.q.value = ''; renderRes(); renderLines();
+    E.q.value = '';
+    if (isMob()) E.q.blur();                                   // ဖုန်း: keyboard ပိတ် + ရလဒ် list ပိတ် → ထည့်လိုက်တဲ့ row ကို အောက်ဆွဲစရာမလိုဘဲ တန်းမြင်ရ
+    renderRes(); renderLines();
+    if (isMob() && D.lines[idx].p != null) { revealLine(idx); return; }
     focusLine(idx, D.lines[idx].p == null ? 'p' : 'q');
+  }
+  function revealLine(i) {
+    const row = E.lines.querySelector('.cl[data-i="' + i + '"]'); if (!row) return;
+    row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 1100);
+    if (row.scrollIntoView) row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
   function addFree(type) {
     D.lines.push({ pid: null, n: '', p: null, q: 1, k: null, type });
@@ -269,10 +316,10 @@ export function initRepair(c) {
   /* ---------- သိမ်း / ပြီး / ပယ်ဖျက် ---------- */
   function commit(status) {
     if (!D.lines.length && !(D.labor > 0)) { toast(t('rpNeedLine')); return; }
-    if (missing()) { toast(t('rpNeedPrice')); return; }
+    if (missing()) { toast(t('rpNeedPrice')); if (isMob()) setRpTab('items'); return; }
     if ((D.disc || 0) > subTotal()) { toast(t('rpDiscOver')); return; }
     if (status === 'done') {
-      if (D.warr > 0 && !D.plate.trim()) { toast(t('rpNeedPlate')); E.plate.focus(); return; }
+      if (D.warr > 0 && !D.plate.trim()) { toast(t('rpNeedPlate')); if (isMob()) setRpTab('info'); E.plate.focus(); return; }
       if (!D.dep && !D.rcv) { D.rcv = grand(); E.rcv.value = fmt(D.rcv); }     // ငွေမထည့်ရင် အပြည့်ရတယ်လို့ သတ်မှတ်
       const bal = r2(grand() - (D.dep || 0) - (D.rcv || 0));
       if (bal > 0 && E.done.dataset.armed !== '1') {          // ငွေမပြည့်သေးရင် တစ်ခါထပ်အတည်ပြု
@@ -310,6 +357,7 @@ export function initRepair(c) {
     if (wasEdit && c.audit) c.audit('edit', 'repair', rec.no, { total_before: oldTotal, total_after: rec.total, status: rec.status, by: rec.by || '' });
     save();
     D = blank(); fillForm(); renderAll();
+    if (isMob()) setRpTab('items');
     toast(t(status === 'done' ? 'rpDoneMsg' : 'rpSaved') + ' ' + rec.no);
     if (status === 'done') openVoucher(rec.id);
   }
@@ -326,7 +374,7 @@ export function initRepair(c) {
       warr: r.warr || 0, odo: r.odo || '', who: r.who || '', addr: r.addr || '', date: isoDay(r.doneTs || r.ts), note: r.note || '', lines: r.lines.filter((l) => !(l.type === 'labor' && !l.pid)).map((l) => Object.assign({}, l)),
       labor: r2(r.lines.reduce((a, l) => a + (l.type === 'labor' && !l.pid ? r2(l.q * l.p) : 0), 0)) || null,
       disc: r.disc || null, dep: r.dep || null, rcv: r.rcv || null, pay: r.pay || 'cash' };
-    c.closeModal(); fillForm(); c.setTab('repair');
+    c.closeModal(); fillForm(); c.setTab('repair'); if (isMob()) setRpTab('items');
   }
 
   /* ---------- ဘီလ် (modal + print တူတူသုံး) ---------- */
@@ -447,7 +495,7 @@ export function initRepair(c) {
     box.innerHTML = L.map((p) => '<button type="button" data-p="' + esc(p) + '" aria-pressed="' + (D.pay === p) + '">' + esc(payLabel(p)) + '</button>').join('');
   }
   $('rp-paypills').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (!b) return; D.pay = b.dataset.p; renderPay(); });
-  function renderAll() { renderPay(); renderRes(); renderCats(); renderKSum(); renderLines(); renderLists(); }
+  function renderAll() { renderPay(); renderRes(); renderCats(); renderKSum(); renderLines(); renderLists(); if (isMob()) syncPh(); syncBar(); }
 
   /* ---------- ဘောင်ချာများ screen ထဲက "ပြင်ဆင်ရေး" tab ---------- */
   function renderReceipts() {
@@ -490,6 +538,23 @@ export function initRepair(c) {
     const rows = match(E.q.value); if (rows.length) addProduct(rows[0]);
   });
   E.res.addEventListener('click', (e) => { const b = e.target.closest('button'); const p = b && byId(b.dataset.id); if (p) addProduct(p); });
+  /* ဖုန်း: search ကို နှိပ်/ရိုက်တာနဲ့ list တန်းပေါ်၊ ရွေးတဲ့အခါ keyboard မပိတ် */
+  E.q.addEventListener('focus', () => { if (isMob()) { syncPh(); renderRes(); } });
+  E.q.addEventListener('blur', () => { if (isMob() && !E.q.value.trim()) setTimeout(() => { if (document.activeElement !== E.q) renderRes(); }, 150); });
+  E.res.addEventListener('mousedown', (e) => { if (isMob()) e.preventDefault(); });
+
+  /* ---------- ဖုန်း tab / sticky bar events ---------- */
+  $('rp-tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-rpt]'); if (b) setRpTab(b.dataset.rpt); });
+  SB.go.addEventListener('click', () => { if (rpTab !== 'bill') setRpTab('bill'); else E.done.click(); });
+  $('rb-go').addEventListener('click', () => { if (isMob()) setRpTab('bill'); });
+  $('rb-jobs').addEventListener('click', () => {
+    if (!isMob()) return;
+    setRpTab('items', true);
+    requestAnimationFrame(() => { const cd = E.open.closest('.card'); if (cd) cd.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  });
+  [E.done, E.total].forEach((el) => new MutationObserver(syncBar).observe(el, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['disabled'] }));
+  const onMQ = () => { syncPh(); renderRes(); syncBar(); };
+  if (MQ) { if (MQ.addEventListener) MQ.addEventListener('change', onMQ); else if (MQ.addListener) MQ.addListener(onMQ); }
   E.labor.addEventListener('input', () => { const r = parseNum(E.labor.value); if (r.err) return; D.labor = r.v; renderLines(); });
   E.labor.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); E.q.focus(); } });
   E.exact.addEventListener('click', () => {           // ရတဲ့ငွေ = စုစုပေါင်း − ကြိုထည့်ငွေ
@@ -541,6 +606,8 @@ export function initRepair(c) {
   });
 
   fillForm();
+  setRpTab('items', true);
+  if (isMob()) syncPh();
   return {
     render: renderAll, renderReceipts, openVoucher, text,
     current: () => cur, clear: () => { cur = null; },

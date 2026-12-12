@@ -6,6 +6,7 @@ import { initReports } from './reports.js';
 import { initSuppliers } from './suppliers.js';
 import { initCustomers } from './customers.js';
 import { initSettings } from './settings.js';
+import { initPrinter } from './printer.js';
 import { initAuth } from './auth.js';
 
 (function () {
@@ -29,6 +30,7 @@ import { initAuth } from './auth.js';
       dup: 'ဒီအမည် ရှိပြီးသား။ ထပ်ထည့်ချင်ရင် "ထည့်မယ်" ကို တစ်ခါထပ်နှိပ်ပါ', catExists: 'ဒီအမျိုးအစား ရှိပြီးသား', catAdded: 'အမျိုးအစား ထည့်ပြီး',
       catDeleted: 'အမျိုးအစား ဖျက်ပြီး', deleted: 'ဖျက်ပြီး',
       demoNote: 'စမ်းသပ်မုဒ် — ဒီ browser ထဲမှာပဲ သိမ်းတယ်။ Supabase နဲ့ ချိတ်ရင် ဝန်ထမ်းအားလုံး တူတူသုံးလို့ရမယ်', exportCsv: 'CSV ထုတ်', reset: 'နမူနာစာရင်း ပြန်စ',
+      importCsv: 'CSV ထည့်မည်', imported: 'CSV ထည့်ပြီး', importFail: 'CSV ဖတ်လို့မရဘူး — ပထမစာကြောင်းမှာ name, category, cost_thb, price_thb, stock ပါရမယ်',
       resetSure: 'သေချာလား — ပြင်ထားတာအကုန် ပျောက်မယ်', exported: 'CSV ထုတ်ပြီး', copied: 'CSV ကို copy ကူးပြီး', exportFail: 'CSV မထုတ်နိုင်ပါ', resetDone: 'နမူနာစာရင်း ပြန်စပြီး',
       moved: 'ပစ္စည်းတွေကို "မသတ်မှတ်ရသေး" ထဲ ရွှေ့ပြီး',
       live: 'Online', liveNote: 'Supabase နဲ့ ချိတ်ထားတယ် — ဝန်ထမ်းအားလုံး ဖုန်း/ကွန်ပျူတာ ဘယ်ကနေမဆို တူတူသုံးလို့ရတယ်', syncFail: 'သိမ်းလို့မရဘူး — internet စစ်ပါ (ပြန်ကြိုးစားနေတယ်)', syncBoot: 'Supabase ချိတ်လို့မရဘူး — .env နဲ့ internet စစ်ပါ', seeded: 'ပစ္စည်းစာရင်း ပထမဆုံး တင်ပြီး',
@@ -67,6 +69,7 @@ import { initAuth } from './auth.js';
       dup: 'มีชื่อนี้อยู่แล้ว ถ้าต้องการเพิ่มซ้ำ กด "เพิ่ม" อีกครั้ง', catExists: 'มีหมวดหมู่นี้อยู่แล้ว', catAdded: 'เพิ่มหมวดหมู่แล้ว',
       catDeleted: 'ลบหมวดหมู่แล้ว', deleted: 'ลบแล้ว',
       demoNote: 'โหมดทดลอง: ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น เมื่อเชื่อม Supabase พนักงานทุกคนจะใช้ข้อมูลเดียวกันได้', exportCsv: 'ส่งออก CSV', reset: 'เริ่มข้อมูลตัวอย่างใหม่',
+      importCsv: 'นำเข้า CSV', imported: 'นำเข้า CSV แล้ว', importFail: 'อ่าน CSV ไม่ได้ — บรรทัดแรกต้องมี name, category, cost_thb, price_thb, stock',
       resetSure: 'แน่ใจ? ที่แก้ไว้จะหายทั้งหมด', exported: 'ส่งออก CSV แล้ว', copied: 'คัดลอก CSV แล้ว', exportFail: 'ส่งออก CSV ไม่ได้', resetDone: 'เริ่มข้อมูลตัวอย่างใหม่แล้ว',
       moved: 'ย้ายสินค้าไป "ยังไม่ระบุ" แล้ว',
       live: 'Online', liveNote: 'เชื่อมต่อ Supabase แล้ว — พนักงานทุกคนใช้ข้อมูลร่วมกันได้จากทุกเครื่อง', syncFail: 'บันทึกไม่สำเร็จ — ตรวจอินเทอร์เน็ต (กำลังลองใหม่)', syncBoot: 'เชื่อมต่อ Supabase ไม่ได้ — ตรวจ .env และอินเทอร์เน็ต', seeded: 'นำเข้ารายการสินค้าครั้งแรกแล้ว',
@@ -243,7 +246,7 @@ import { initAuth } from './auth.js';
   /* ---------- offline: local copy of everything + the "not yet uploaded" marker (snapshot) ---------- */
   var CACHE_KEY = LS_KEY + '_cache', cacheUid = null, cacheTimer = null, unsynced = false, failToasted = false;
   function writeCache() {
-    if (!DB || !ready || !snap) return;
+    if (!DB || !ready || !snap || window.__wiping) return;
     try { localStorage.setItem(CACHE_KEY, JSON.stringify({ v: 1, uid: cacheUid, state: { products: S.products, cats: S.cats, sales: S.sales, purchases: S.purchases, repairs: S.repairs, suppliers: S.suppliers, customers: S.customers }, snap: snap })); } catch (e) { console.warn('cache', e); }
   }
   function readCache() { try { var c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); return c && c.v === 1 && c.state && c.snap ? c : null; } catch (e) { return null; } }
@@ -303,7 +306,7 @@ import { initAuth } from './auth.js';
         var tb = TABLES[i][0], key = TABLES[i][1], cs = strMap(cur[tb]), up = [], del = [];
         Object.keys(cs).forEach(function (k) { if (snap[tb][k] !== cs[k]) up.push(cur[tb][k]); });
         Object.keys(snap[tb]).forEach(function (k) { if (!(k in cs)) del.push(k); });
-        for (var a = 0; a < up.length; a += 400) await DB.upsert(tb, up.slice(a, a + 400), key);
+        for (var a = 0; a < up.length; a += 400) await DB.upsert(tb, up.slice(a, a + 400), 'store_id,' + key);
         for (var b = 0; b < del.length; b += 100) await DB.remove(tb, key, del.slice(b, b + 100));
         snap[tb] = cs;
       }
@@ -327,9 +330,9 @@ import { initAuth } from './auth.js';
       if (unsynced) return;                                                              // still offline: carry on with the local copy
     }
     var d = await fetchAll();
-    if (!d.products.length && !d.categories.length) {      // first run: import the Loyverse list
-      loadSeed(); snap = { categories: {}, products: {}, sales: {}, purchases: {}, repairs: {}, suppliers: {}, customers: {} };
-      ready = true; ensureUncat(); pending = true; syncNow(); toast(t('seeded'));
+    if (!d.products.length && !d.categories.length) {      // brand-new shop (new Gmail account): start empty, nothing from any other account
+      S.products = []; S.cats = []; S.sales = []; S.cart = []; S.last = ''; S.purchases = []; S.pcart = []; S.plast = ''; S.repairs = []; S.suppliers = []; S.customers = []; snap = { categories: {}, products: {}, sales: {}, purchases: {}, repairs: {}, suppliers: {}, customers: {} };
+      ready = true; ensureUncat(); pending = true; syncNow();
     } else { applyRows(d); ready = true; unsynced = false; writeCache(); }
   }
   async function refreshRemote(force) {
@@ -395,7 +398,7 @@ import { initAuth } from './auth.js';
     Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === S.lang)); });
     els.head.innerHTML = '<span><input type="checkbox" id="sel-all" aria-label="All"></span><span>' + esc(t('name')) + '</span><span>' + esc(t('category')) +
       '</span><span class="r">' + esc(t('price')) + '</span><span class="r">' + esc(t('cost')) + '</span><span class="r">' + esc(t('margin')) + '</span><span class="r">' + esc(t('stock')) + '</span>';
-    document.title = t('title');
+    applyShop();
     populateQaCats();
     syncFormMode();
     render();
@@ -830,6 +833,56 @@ import { initAuth } from './auth.js';
       toast(t('exportFail'));
     });
   });
+  /* ---------- import CSV (same columns as the export) ---------- */
+  function parseCsv(text) {
+    var rows = [], row = [], cur = '', q = false, i, ch;
+    text = String(text).replace(/^\uFEFF/, '');
+    for (i = 0; i < text.length; i++) {
+      ch = text[i];
+      if (q) { if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === ',') { row.push(cur); cur = ''; }
+      else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cur); cur = ''; if (row.some(function (c) { return c.trim() !== ''; })) rows.push(row); row = []; }
+      else cur += ch;
+    }
+    row.push(cur); if (row.some(function (c) { return c.trim() !== ''; })) rows.push(row);
+    return rows;
+  }
+  function importCsv(text) {
+    var rows = parseCsv(text);
+    if (rows.length < 2) { toast(t('importFail')); return; }
+    var alias = { name: ['name', 'item name', 'item', 'product', 'နာမည်'], category: ['category', 'cat'], cost: ['cost_thb', 'cost', 'purchase cost'], price: ['price_thb', 'price', 'default price'],
+      stock: ['stock', 'quantity', 'qty', 'in stock'], track: ['track_stock', 'track stock'], service: ['is_service', 'service'], code: ['code', 'sku', 'barcode', 'ref'] };
+    var head = rows[0].map(function (h) { return h.trim().toLowerCase(); }), col = {};
+    Object.keys(alias).forEach(function (k) { col[k] = -1; alias[k].forEach(function (a) { if (col[k] < 0) col[k] = head.indexOf(a); }); });
+    if (col.name < 0) { toast(t('importFail')); return; }
+    var get = function (r, k) { return col[k] >= 0 && r[col[k]] != null ? r[col[k]].trim() : ''; };
+    var numOrNull = function (v) { if (v === '') return null; var n = parseFloat(v.replace(/[,฿\s]/g, '')); return isFinite(n) ? n : null; };
+    var yes = function (v) { return /^(y|yes|true|1)$/i.test(v); };
+    var byCode = {}, byName = {};
+    S.products.forEach(function (p) { if (p.d) byCode[p.d] = p; byName[(p.n + '|' + p.c).toLowerCase()] = p; });
+    var added = 0, updated = 0;
+    rows.slice(1).forEach(function (r, idx) {
+      var name = get(r, 'name'); if (!name) return;
+      var cat = get(r, 'category') || 'မသတ်မှတ်ရသေး', code = get(r, 'code'), cost = numOrNull(get(r, 'cost')), price = numOrNull(get(r, 'price')), stock = numOrNull(get(r, 'stock'));
+      var svc = yes(get(r, 'service')), trk = col.track >= 0 ? yes(get(r, 'track')) : stock != null;
+      if (S.cats.indexOf(cat) < 0) S.cats.push(cat);
+      var ex = (code && byCode[code]) || byName[(name + '|' + cat).toLowerCase()];
+      if (ex) {
+        ex.n = name; ex.c = cat; ex.k = cost; ex.p = price; ex.d = code || ex.d; ex.v = svc;
+        ex.t = svc ? false : trk; ex.s = ex.t ? (stock == null ? (ex.s || 0) : stock) : null; updated++;
+      } else {
+        var np = { id: 'n' + Date.now() + Math.random().toString(36).slice(2, 6) + idx, n: name, c: cat, p: price, k: cost, s: !svc && trk ? (stock == null ? 0 : stock) : null, t: !svc && trk, v: svc, d: code, ts: Date.now(), img: '', col: '', shp: '' };
+        S.products.push(np); byName[(name + '|' + cat).toLowerCase()] = np; if (code) byCode[code] = np; added++;
+      }
+    });
+    ensureUncat(); save(); populateQaCats(); render();
+    toast(t('imported') + ': +' + added + (updated ? ' · ' + updated : ''));
+  }
+  $('p-import').addEventListener('click', function () { $('p-import-file').click(); });
+  $('p-import-file').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+    var rd = new FileReader(); rd.onload = function () { try { importCsv(rd.result); } catch (err) { console.error(err); toast(t('importFail')); } }; rd.readAsText(f, 'utf-8'); });
   var resetBtn = $('reset');
   resetBtn.addEventListener('click', function () {
     if (resetBtn.dataset.armed === '1') {
@@ -894,30 +947,84 @@ import { initAuth } from './auth.js';
     if (S.cart.length) S.tickets.unshift({ id: 'tk' + Date.now(), ts: Date.now(), lines: JSON.parse(JSON.stringify(S.cart)) });
     S.cart = tk.lines; sEl.rcv.value = ''; saveTickets(); renderSales();
   }
+  function ticketItemRow(l, i) {
+    var p = l.pid ? byId(l.pid) : null;
+    var out = !!(p && p.t && !p.v && p.s != null && (p.s <= 0 || l.q > p.s));
+    return '<div class="tkm-item' + (out ? ' out' : '') + '" data-i="' + i + '">' +
+      '<div class="tkm-item-top"><span class="tkm-item-n">' + esc(l.n) + '</span><b>' + (l.p == null ? '' : esc(money(lineTotal(l)))) + '</b></div>' +
+      '<div class="tkm-item-sub"><span class="tkm-stp"><button type="button" class="tkm-step" data-act="dec" aria-label="-">−</button>' +
+      '<b class="tkm-q">' + esc(fmt(l.q)) + '</b><button type="button" class="tkm-step" data-act="inc" aria-label="+">+</button></span>' +
+      '<span class="tkm-item-p">' + (l.p != null ? '× ' + esc(money(l.p)) : '') + '</span>' +
+      '<button type="button" class="tkm-item-rm" data-act="rm" aria-label="' + esc(t('del')) + '">✕</button></div>' +
+      (out ? '<div class="tkm-item-warn">⚠ ' + esc(t('overStock')) + '</div>' : '') + '</div>';
+  }
   function renderTickets() {
-    var h = '';
+    var badge = $('tkm-badge'), foot = $('tkm-foot'), h = '';
     if (S.cart.length) {
-      h += '<div class="tkm-row cur"><div class="tkm-i"><b>' + esc(t('tkCurrent')) + '</b><span>' + esc(cartCount() + ' ' + t('lines') + ' · ' + money(cartTotal())) + '</span></div>' +
-        '<button type="button" class="btn" data-tk="view">' + esc(t('tkView')) + '</button><button type="button" class="btn" data-tk="park">' + esc(t('tkPark')) + '</button></div>';
+      badge.hidden = false; badge.textContent = String(S.tickets.length + 1);
+      h += '<div class="tkm-items">' + S.cart.map(ticketItemRow).join('') + '</div>' +
+        '<div class="tkm-totrow"><span data-t="total"></span><b>' + esc(money(cartTotal())) + '</b></div>';
+      foot.hidden = false; $('tkm-chargeamt').textContent = money(cartTotal());
+    } else {
+      badge.hidden = true; foot.hidden = true;
+      h += '<p class="hint tkm-empty">' + esc(t('cartEmpty')) + '</p>';
     }
-    h += S.tickets.map(function (x) {
-      var tot = 0; x.lines.forEach(function (l) { tot += lineTotal(l); });
-      return '<div class="tkm-row" data-id="' + esc(x.id) + '"><div class="tkm-i"><b>' + esc(ticketLabel(x.lines, x.ts)) + '</b><span>' + esc(x.lines.length + ' ' + t('lines') + ' · ' + money(Math.round(tot * 100) / 100)) + '</span></div>' +
-        '<button type="button" class="btn primary" data-tk="resume">' + esc(t('tkResume')) + '</button><button type="button" class="btn qa-del" data-tk="del" aria-label="' + esc(t('del')) + '">✕</button></div>';
-    }).join('');
+    if (S.tickets.length) {
+      h += '<div class="tkm-sechead">' + esc(t('tkOpen')) + '</div>';
+      h += S.tickets.map(function (x) {
+        var tot = 0; x.lines.forEach(function (l) { tot += lineTotal(l); });
+        return '<div class="tkm-row" data-id="' + esc(x.id) + '"><div class="tkm-i"><b>' + esc(ticketLabel(x.lines, x.ts)) + '</b><span>' + esc(x.lines.length + ' ' + t('lines') + ' · ' + money(Math.round(tot * 100) / 100)) + '</span></div>' +
+          '<button type="button" class="btn primary" data-tk="resume">' + esc(t('tkResume')) + '</button><button type="button" class="btn qa-del" data-tk="del" aria-label="' + esc(t('del')) + '">✕</button></div>';
+      }).join('');
+    }
     if (!S.cart.length && !S.tickets.length) h = '<p class="hint" style="padding:16px">' + esc(t('tkNone')) + '</p>';
     $('tkm-list').innerHTML = h;
   }
-  function openTickets() { renderTickets(); $('tkm').hidden = false; }
-  function closeTickets() { $('tkm').hidden = true; }
+  function closeTkMenu() { $('tkm-menu').hidden = true; $('tkm-menu-scrim').hidden = true; $('tkm-more').setAttribute('aria-expanded', 'false'); }
+  function openTkMenu() { $('tkm-menu').hidden = false; $('tkm-menu-scrim').hidden = false; $('tkm-more').setAttribute('aria-expanded', 'true'); }
+  function openTickets() { renderTickets(); closeTkMenu(); $('tkm').hidden = false; }
+  function closeTickets() { $('tkm').hidden = true; closeTkMenu(); }
   $('tkm').addEventListener('click', function (e) {
     if (e.target.closest('[data-tkclose]')) { closeTickets(); return; }
+    if (e.target.closest('#tkm-more')) {
+      if ($('tkm-menu').hidden) openTkMenu(); else closeTkMenu();
+      return;
+    }
+    if (e.target.closest('#tkm-menu-scrim')) { closeTkMenu(); return; }
+    if (e.target.closest('#tkm-person')) { closeTkMenu(); toast(t('tkmSoon')); return; }
+    var ib = e.target.closest('.tkm-item [data-act]');
+    if (ib) {
+      var irow = ib.closest('.tkm-item'), ii = +irow.dataset.i, il = S.cart[ii]; if (!il) return;
+      if (ib.dataset.act === 'rm') S.cart.splice(ii, 1);
+      else if (ib.dataset.act === 'inc') il.q = Math.round((il.q + 1) * 100) / 100;
+      else if (ib.dataset.act === 'dec') { if (il.q > 1) il.q = Math.round((il.q - 1) * 100) / 100; else S.cart.splice(ii, 1); }
+      renderCart(); renderTickets();
+      return;
+    }
+    var mb = e.target.closest('[data-tkm]');
+    if (mb) {
+      var act = mb.dataset.tkm;
+      if (act === 'clear') {
+        if (!S.cart.length) { closeTkMenu(); return; }
+        if (mb.dataset.armed !== '1') { mb.dataset.armed = '1'; mb.querySelector('span').textContent = t('sure'); setTimeout(function () { if (mb.isConnected) { mb.dataset.armed = ''; mb.querySelector('span').textContent = t('tkmClear'); } }, 3000); return; }
+        mb.dataset.armed = ''; mb.querySelector('span').textContent = t('tkmClear');
+        S.cart = []; sEl.rcv.value = ''; closeTkMenu(); renderCart(); renderTickets();
+      } else if (act === 'sync') {
+        closeTkMenu(); if (DB) $('sync').click(); else toast(t('tkmSoon'));
+      } else { closeTkMenu(); toast(t('tkmSoon')); }
+      return;
+    }
+    if (e.target.closest('#tkm-save')) { if (parkCart()) toast(t('tkParked')); closeTickets(); return; }
+    if (e.target.closest('#tkm-charge')) {
+      if (!S.cart.length || cartMissing()) return;
+      closeTickets();
+      if (isMobSales()) openPay(); else completeSale();
+      return;
+    }
     var b = e.target.closest('[data-tk]'); if (!b) return;
-    var row = b.closest('.tkm-row'), id = row && row.dataset.id, act = b.dataset.tk;
-    if (act === 'view') { closeTickets(); if (isPhone()) openCartSheet(); else $('cart').scrollIntoView({ block: 'nearest' }); }
-    else if (act === 'park') { parkCart(); toast(t('tkParked')); renderTickets(); }
-    else if (act === 'resume') { resumeTicket(id); closeTickets(); }
-    else if (act === 'del') {
+    var row = b.closest('.tkm-row'), id = row && row.dataset.id, act2 = b.dataset.tk;
+    if (act2 === 'resume') { resumeTicket(id); closeTickets(); }
+    else if (act2 === 'del') {
       if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = t('sure'); setTimeout(function () { if (b.isConnected) { b.dataset.armed = ''; b.textContent = '✕'; } }, 3000); return; }
       S.tickets = S.tickets.filter(function (x) { return x.id !== id; }); saveTickets(); renderTickets(); updateTotals();
     }
@@ -1108,6 +1215,20 @@ import { initAuth } from './auth.js';
     else sEl.lines.innerHTML = S.cart.map(lineHtml).join('');
     renderSPay(); updateTotals();
   }
+  function shopName() { return (S.shop && S.shop.name) || t('title'); }
+  function applyShop() {
+    var nm = shopName(), lg = S.shop && S.shop.logo;
+    Array.prototype.forEach.call(document.querySelectorAll('.shop-name'), function (e) { e.textContent = nm; });
+    Array.prototype.forEach.call(document.querySelectorAll('.shop-logo'), function (e) { if (lg) { e.src = lg; e.hidden = false; } else { e.hidden = true; e.removeAttribute('src'); } });
+    document.title = nm;
+  }
+  var PR = initPrinter({ S: S, t: t, money: money, fmt: fmt, lineTotal: lineTotal, dmy: dmy, hm: hm, payLbl: payLbl });
+  function printSale(s, gesture) {
+    if (!s) return;
+    PR.print(s, gesture).then(function () { toast(t('prDone')); }).catch(function (e) {
+      toast(e && e.message === 'need_pair' ? t('prPair') : (e && e.name === 'NotFoundError') ? '' : t('prFail'));
+    });
+  }
   function payLbl(p) { return (typeof ST !== 'undefined' && ST && ST.payLabel) ? ST.payLabel(p) : p; }
   function renderSPay() {
     var box = $('s-paypills'); if (!box) return;
@@ -1141,6 +1262,7 @@ import { initAuth } from './auth.js';
     sEl.barSum.textContent = cartCount() + ' ' + t('lines') + ' · ' + money(total);
     $('cb-cnt').textContent = S.tickets.length; $('cb-amt').textContent = money(total); $('cb-sell').disabled = sEl.sell.disabled; $('cb-go').disabled = false;
     $('tk-n').textContent = S.tickets.length ? '(' + S.tickets.length + ')' : ''; $('tk-park').disabled = empty;
+    $('cb-save').disabled = empty; $('hd-tk-n').textContent = S.tickets.length ? String(S.tickets.length) : '';   // phone: SAVE ခလုတ် + header ရဲ့ Ticket အရေအတွက်
     if (empty) closeCartSheet();
   }
 
@@ -1205,6 +1327,7 @@ import { initAuth } from './auth.js';
     S.sales.push(sale); S.cart = []; S.last = sale.id; sEl.rcv.value = ''; S.spay = 'cash';
     save(); renderSales();
     toast(t('sold') + ' ' + sale.no);
+    if (S.shop && S.shop.auto && PR.supported()) printSale(sale, true);
     if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) { S.sq = ''; sEl.sq.value = ''; sEl.sq.focus(); }
   }
 
@@ -1286,7 +1409,7 @@ import { initAuth } from './auth.js';
     if (!vchSale || vchSale.id !== id) vchSel = [];
     vchSale = s; vchPur = null;
     var editable = !s.void;
-    var h = '<div class="rc-shop">' + esc(t('title')) + '</div><h2 id="vch-title">' + esc(t('voucher')) + ' ' + esc(s.no) + (s.void ? ' · ' + esc(t('void')) : '') + '</h2>' +
+    var h = '<div class="rc-shop">' + esc(shopName()) + '</div><h2 id="vch-title">' + esc(t('voucher')) + ' ' + esc(s.no) + (s.void ? ' · ' + esc(t('void')) : '') + '</h2>' +
       '<div class="v-meta"><span>' + esc(dmy(s.ts)) + ' ' + esc(hm(s.ts)) + '</span><span>' + esc(payLbl(s.pay || 'cash')) + '</span>' + (s.by ? '<span>' + esc(t('issuedBy')) + ': <b>' + esc(s.by) + '</b></span>' : '') + '</div><div class="v-lines">';
     s.lines.forEach(function (l, i) {
       var refunded = editable ? lineRefundedQty(s, i) : 0;
@@ -1368,6 +1491,7 @@ import { initAuth } from './auth.js';
   function closeVoucher() { sEl.vch.hidden = true; vchSale = null; vchPur = null; vchRefundLi = -1; vchSel = []; if (R) R.clear(); }
   $('vch-close').addEventListener('click', closeVoucher);
   sEl.vch.addEventListener('click', function (e) { if (e.target === sEl.vch) closeVoucher(); });
+  $('vch-print').addEventListener('click', function () { if (vchSale && !vchPur) printSale(vchSale, true); });
   $('vch-copy').addEventListener('click', function () {
     if (!vchSale && !vchPur && !(R && R.current())) return;
     var txt = vchPur ? purchaseText(vchPur) : (vchSale ? voucherText(vchSale) : R.text());
@@ -1429,7 +1553,7 @@ import { initAuth } from './auth.js';
   });
   sEl.rcv.addEventListener('input', updateTotals);
   sEl.rcv.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); completeSale(); } });
-  sEl.sell.addEventListener('click', completeSale);
+  sEl.sell.addEventListener('click', function () { if (isMobSales()) openPay(); else completeSale(); });
   sEl.last.addEventListener('click', function (e) { var b = e.target.closest('[data-act="vch"]'); if (b) openVoucher(b.dataset.id); });
   sEl.hist.addEventListener('click', function (e) {
     var b = e.target.closest('[data-act]'); if (!b) return;
@@ -1441,7 +1565,48 @@ import { initAuth } from './auth.js';
     }
   });
   $('cb-go').addEventListener('click', openTickets);
-  $('cb-sell').addEventListener('click', function () { completeSale(); closeCartSheet(); });
+  $('hd-tk').addEventListener('click', openTickets);                          // ယာယီစာရင်း = အပေါ် header ကို ရွှေ့ (phone)
+  $('cb-save').addEventListener('click', function () { if (parkCart()) toast(t('tkParked')); });   // phone: SAVE = ယာယီသိမ်း
+
+  /* ---------- phone (< 768px): ငွေရှင်းမည် = တန်းမရောင်းဘဲ ငွေပေးချေမှု screen အရင်ပြ (Loyverse လို) ---------- */
+  function isMobSales() { return !!(window.matchMedia && window.matchMedia('(max-width: 767px)').matches); }
+  var PS = { box: $('payscr'), amt: $('ps-amt'), rcv: $('ps-rcv'), types: $('ps-types'), msg: $('ps-msg'), main: $('ps-main'), done: $('ps-done') };
+  function openPay() {
+    if (!S.cart.length || cartMissing()) return;
+    var total = cartTotal(), L = S.payTypes || ['cash'];
+    PS.main.hidden = false; PS.done.hidden = true; PS.msg.hidden = true;
+    PS.amt.textContent = money(total);
+    PS.rcv.value = String(total);                                              // ငွေသားအတွက် အပြည့် ကြိုထည့်ပေး
+    PS.types.innerHTML = L.map(function (p) { return '<button type="button" class="btn ps-t' + (p === 'cash' ? ' primary' : '') + '" data-p="' + esc(p) + '">' + esc(payLbl(p)) + '</button>'; }).join('');
+    PS.box.hidden = false; document.body.classList.add('pay-open');
+  }
+  function closePay() { PS.box.hidden = true; document.body.classList.remove('pay-open'); }
+  function payWith(p) {
+    if (!S.cart.length || cartMissing()) { closePay(); return; }
+    var total = cartTotal(), r = parseNum(PS.rcv.value), given = '';
+    if (p === 'cash') {
+      if (r.err) { PS.rcv.focus(); return; }
+      if (r.v != null && r.v < total) { PS.msg.textContent = t('short') + ' ' + money(Math.round((total - r.v) * 100) / 100); PS.msg.hidden = false; return; }
+      if (r.v != null) given = String(r.v);
+    }
+    S.spay = p; sEl.rcv.value = given;                                         // completeSale() က ဒီနှစ်ခုကို ဖတ်သုံးတယ်
+    completeSale(); closeCartSheet();
+    var sale = findSale(S.last);
+    var change = (p === 'cash' && sale && sale.rcv != null) ? Math.round((sale.rcv - sale.total) * 100) / 100 : 0;
+    if (!(sale && change > 0)) { closePay(); return; }
+    PS.main.hidden = true; PS.done.hidden = false;                             // ပြန်အမ်းရမယ့်ငွေ ရှိမှ ရလဒ် screen ပြ
+    PS.done.innerHTML = '<div class="ps-ok">✓</div><div class="ps-no">' + esc(t('sold')) + ' · #' + esc(sale.no) + '</div>' +
+      '<div class="ps-cl">' + esc(t('change')) + '</div><div class="ps-chg">' + esc(money(change)) + '</div>' +
+      '<div class="ps-btns"><button type="button" class="btn" data-ps="vch" data-id="' + esc(sale.id) + '">' + esc(t('viewVoucher')) + '</button><button type="button" class="btn primary" data-ps="ok">' + esc(t('psDone')) + '</button></div>';
+  }
+  PS.types.addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (b) payWith(b.dataset.p); });
+  PS.done.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ps]'); if (!b) return;
+    closePay(); if (b.dataset.ps === 'vch') openVoucher(b.dataset.id);
+  });
+  $('ps-back').addEventListener('click', closePay);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !PS.box.hidden) closePay(); });
+  $('cb-sell').addEventListener('click', function () { if (isMobSales()) { openPay(); return; } completeSale(); closeCartSheet(); });
   function setHH() { var h = document.querySelector('.top'); if (h) document.documentElement.style.setProperty('--hh', h.offsetHeight + 'px'); }
   setHH(); window.addEventListener('resize', setHH);
   var cartCloseBtn = $('cart-close'); if (cartCloseBtn) cartCloseBtn.addEventListener('click', closeCartSheet);
@@ -1749,14 +1914,16 @@ import { initAuth } from './auth.js';
   }
 
   /* ---------- repair (service) screen: src/repair.js ---------- */
-  Object.assign(I18N.my, { repTitle: 'POS ပေါ်ရှိ ပုံစံ', repCol: 'အရောင်နှင့် ပုံသဏ္ဌာန်', repImg: 'ပုံ', tkOpen: 'ဖွင့်ထားသော စာရင်း', tkCharge: 'ငွေရှင်းမည်', tkPark: 'ယာယီသိမ်းမည်', tkCurrent: 'ယခု လုပ်နေသော စာရင်း', tkResume: 'ဆက်လုပ်', tkView: 'ကြည့်မည်',
+  Object.assign(I18N.my, { tkSaveBtn: 'သိမ်းမည်', payDue: 'ပေးရမည့် စုစုပေါင်း', psDone: 'ပြီးပြီ', repTitle: 'POS ပေါ်ရှိ ပုံစံ', repCol: 'အရောင်နှင့် ပုံသဏ္ဌာန်', repImg: 'ပုံ', tkOpen: 'ဖွင့်ထားသော စာရင်း', tkCharge: 'ငွေရှင်းမည်', tkPark: 'ယာယီသိမ်းမည်', tkCurrent: 'ယခု လုပ်နေသော စာရင်း', tkResume: 'ဆက်လုပ်', tkView: 'ကြည့်မည်',
     tkNone: 'ယာယီသိမ်းထားတဲ့ စာရင်း မရှိပါ', tkParked: 'ယာယီ သိမ်းပြီး', rbJobs: 'ဖွင့်ထားသော အလုပ်', pItems: 'ပစ္စည်းစာရင်း', pCats: 'အမျိုးအစား', pAddItem: 'ပစ္စည်းထည့်ရန်', pAddCat: 'အမျိုးအစား ထည့်ရန်',
-    pStockAll: 'လက်ကျန် အခြေအနေ', pSel: 'ရွေးထား', pEdit: 'ပစ္စည်း ပြင်ရန်', pSave: 'သိမ်းမည်', pItemsH: 'ပစ္စည်းအရေအတွက်' });
-  Object.assign(I18N.th, { repTitle: 'การแสดงผลบน POS', repCol: 'สีและรูปทรง', repImg: 'รูปภาพ', tkOpen: 'บิลที่เปิดไว้', tkCharge: 'ชำระเงิน', tkPark: 'พักบิล', tkCurrent: 'บิลปัจจุบัน', tkResume: 'เปิดต่อ', tkView: 'ดู',
+    pStockAll: 'လက်ကျန် အခြေအနေ', pSel: 'ရွေးထား', pEdit: 'ပစ္စည်း ပြင်ရန်', pSave: 'သိမ်းမည်', pItemsH: 'ပစ္စည်းအရေအတွက်',
+    tkmClear: 'စာရင်းရှင်းမယ်', tkmEdit: 'စာရင်းအမည် ပြင်မယ်', tkmAssign: 'ဖောက်သည် ပေးမယ်', tkmSplit: 'ခွဲမယ်', tkmMove: 'ရွှေ့မယ်', tkmSync: 'Sync', tkmSoon: 'ဒီ function ကို မထည့်ရသေးပါ' });
+  Object.assign(I18N.th, { tkSaveBtn: 'บันทึก', payDue: 'ยอดที่ต้องชำระ', psDone: 'เสร็จสิ้น', repTitle: 'การแสดงผลบน POS', repCol: 'สีและรูปทรง', repImg: 'รูปภาพ', tkOpen: 'บิลที่เปิดไว้', tkCharge: 'ชำระเงิน', tkPark: 'พักบิล', tkCurrent: 'บิลปัจจุบัน', tkResume: 'เปิดต่อ', tkView: 'ดู',
     tkNone: 'ไม่มีบิลที่พักไว้', tkParked: 'พักบิลแล้ว', rbJobs: 'งานที่เปิดอยู่', pItems: 'รายการสินค้า', pCats: 'หมวดหมู่', pAddItem: 'เพิ่มสินค้า', pAddCat: 'เพิ่มหมวดหมู่',
-    pStockAll: 'สถานะสต็อก', pSel: 'เลือกแล้ว', pEdit: 'แก้ไขสินค้า', pSave: 'บันทึก', pItemsH: 'จำนวนสินค้า' });
+    pStockAll: 'สถานะสต็อก', pSel: 'เลือกแล้ว', pEdit: 'แก้ไขสินค้า', pSave: 'บันทึก', pItemsH: 'จำนวนสินค้า',
+    tkmClear: 'ล้างตั๋ว', tkmEdit: 'แก้ไขชื่อตั๋ว', tkmAssign: 'มอบหมายลูกค้า', tkmSplit: 'แยกตั๋ว', tkmMove: 'ย้ายตั๋ว', tkmSync: 'ซิงค์', tkmSoon: 'ยังไม่รองรับฟังก์ชันนี้' });
   var AU = null;
-  var ST = initSettings({ S: S, I18N: I18N, $: $, esc: esc, t: t, toast: toast, save: save, key: LS_KEY + '_settings', staffUI: function (el) { if (AU) AU.renderStaff(el); } });
+  var ST = initSettings({ S: S, I18N: I18N, $: $, esc: esc, t: t, toast: toast, save: save, printer: PR, onShop: function () { applyShop(); }, key: LS_KEY + '_settings', staffUI: function (el) { if (AU) AU.renderStaff(el); } });
   var R = initRepair({ staff: curStaff, audit: audit, S: S, I18N: I18N, $: $, esc: esc, fmt: fmt, money: money, parseNum: parseNum, t: t, byId: byId, save: save, toast: toast,
     ymd: ymd, hm: hm, dmy: dmy, p2: p2, setTab: setTab, render: render, closeModal: closeVoucher, catLabel: catLabel });
 
