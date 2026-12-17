@@ -26,12 +26,16 @@ export function initSettings(c) {
     prModeBt: 'Bluetooth (ESC/POS)', prModeBrowser: 'Browser Print', prModeQz: 'QZ Tray (dialog မပေါ်)', prPaperSize: 'စက္ကူအကျယ်', prPrinterName: 'ပရင်တာအမည်', prNamePh: 'မရိုက်ရင် default ပရင်တာ',
     prHintBrowser: 'Browser ရဲ့ print ပြတင်းပေါ်မှာ ပရင်တာ ရွေးရမယ်။ dialog မပေါ်စေချင်ရင် Chrome ကို --kiosk-printing နဲ့ ဖွင့်ပြီး ပရင်တာကို ကွန်ပျူတာရဲ့ default လုပ်ထားပါ။',
     prHintQz: 'QZ Tray (qz.io) ကို ဒီကွန်ပျူတာမှာ install လုပ်ပြီး ဖွင့်ထားရမယ်။ ပရင်တာအမည်ကို ကွန်ပျူတာထဲက အမည်အတိုင်း ရိုက်ပါ။ ပထမတစ်ခါ QZ က Allow မေးရင် Remember ကို ခြစ်ပါ။',
+    prHintIos: 'iPhone: Print နှိပ်ရင် iPhone ရဲ့ print screen ပေါ်မယ်။ "Printer" ကိုနှိပ်ပြီး AirPrint ပါတဲ့ ပရင်တာ (ဥပမာ Epson L3250) ကို ရွေးပါ။ ဖုန်းနဲ့ ပရင်တာ WiFi အတူတူ ချိတ်ထားရမယ်။',
+    prHintAnd: 'Android: Print နှိပ်ရင် print screen ပေါ်မယ်၊ ပရင်တာ ရွေးပါ။ မပေါ်ရင် Mopria Print Service (သို့) ပရင်တာအမှတ်တံဆိပ်ရဲ့ print plugin ကို ထည့်ပါ။ ဖုန်းနဲ့ ပရင်တာ WiFi အတူတူ ဖြစ်ရမယ်။',
     prTestInv: 'A4 စမ်းပရင့်', prQzFail: 'QZ Tray နဲ့ ချိတ်မရပါ — QZ Tray ဖွင့်ထားလား၊ ပရင်တာအမည် မှန်လား စစ်ပါ', prA4: 'A4 (တစ်မျိုးတည်း)', prOkBt: 'Bluetooth မရတဲ့ browser မှာ Browser Print ကို သုံးပါ' });
   Object.assign(I18N.th, {
     prPrinters: 'เครื่องพิมพ์', prRecTitle: 'Receipt Printer (ใบเสร็จขาย)', prInvTitle: 'Invoice Printer (ใบเสร็จงานซ่อม)', prConnType: 'วิธีเชื่อมต่อ',
     prModeBt: 'Bluetooth (ESC/POS)', prModeBrowser: 'พิมพ์ผ่านเบราว์เซอร์', prModeQz: 'QZ Tray (ไม่มีหน้าต่างพิมพ์)', prPaperSize: 'ขนาดกระดาษ', prPrinterName: 'ชื่อเครื่องพิมพ์', prNamePh: 'ว่างไว้ = เครื่องพิมพ์เริ่มต้น',
     prHintBrowser: 'เลือกเครื่องพิมพ์ในหน้าต่างพิมพ์ของเบราว์เซอร์ ถ้าไม่ต้องการหน้าต่าง ให้เปิด Chrome ด้วย --kiosk-printing และตั้งเครื่องพิมพ์เป็นค่าเริ่มต้นของเครื่อง',
     prHintQz: 'ติดตั้งและเปิด QZ Tray (qz.io) บนเครื่องนี้ พิมพ์ชื่อเครื่องพิมพ์ตามที่ปรากฏในเครื่อง ครั้งแรก QZ จะถาม Allow ให้ติ๊ก Remember',
+    prHintIos: 'iPhone: เมื่อกดพิมพ์ จะมีหน้าจอพิมพ์ของ iPhone ขึ้นมา แตะ "Printer" แล้วเลือกเครื่องพิมพ์ที่รองรับ AirPrint (เช่น Epson L3250) โทรศัพท์และเครื่องพิมพ์ต้องใช้ WiFi เดียวกัน',
+    prHintAnd: 'Android: เมื่อกดพิมพ์ จะมีหน้าจอพิมพ์ขึ้นมา ให้เลือกเครื่องพิมพ์ ถ้าไม่เจอให้ติดตั้ง Mopria Print Service (หรือปลั๊กอินพิมพ์ของยี่ห้อเครื่องพิมพ์) โทรศัพท์และเครื่องพิมพ์ต้องใช้ WiFi เดียวกัน',
     prTestInv: 'พิมพ์ทดสอบ A4', prQzFail: 'เชื่อมต่อ QZ Tray ไม่ได้ — ตรวจสอบว่าเปิด QZ Tray และชื่อเครื่องพิมพ์ถูกต้อง', prA4: 'A4 (แบบเดียว)', prOkBt: 'เบราว์เซอร์ที่ไม่รองรับบลูทูธ ให้ใช้พิมพ์ผ่านเบราว์เซอร์' });
   S.payTypes = ['cash']; S.models = DEF_MODELS.slice(); S.shop = { name: '', logo: '', paper: 58, auto: false };
   try {
@@ -111,7 +115,10 @@ export function initSettings(c) {
       '<div class="sh-btns"><button type="button" class="btn" id="pr-itest">' + esc(t('prTestInv')) + '</button></div>' +
       '<p class="hint">' + esc(t('prLocal')) + '</p><div class="sp-btns"><span class="sp"></span><button type="submit" class="btn primary">' + esc(t('stSave')) + '</button></div></form>';
     const state = () => { const e = $('pr-state'); if (e) e.textContent = P.ready() ? '● ' + t('prOn') + ': ' + P.status() : '○ ' + t('prNone'); };
-    const hint = (m) => (m === 'qz' ? t('prHintQz') : m === 'browser' ? t('prHintBrowser') : '');
+    const ua = (navigator.userAgent || '');
+    const isIos = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    const isAnd = /Android/.test(ua);
+    const hint = (m) => (m === 'qz' ? t('prHintQz') : m === 'browser' ? (isIos ? t('prHintIos') : isAnd ? t('prHintAnd') : t('prHintBrowser')) : '');
     function sync() {
       const rm = $('pr-rmode').value, im = $('pr-imode').value;
       $('pr-bt').hidden = rm !== 'bt'; $('pr-rname-w').hidden = rm !== 'qz'; $('pr-iname-w').hidden = im !== 'qz';
